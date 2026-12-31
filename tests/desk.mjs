@@ -350,9 +350,10 @@ try{
     // Landscape consumes the ship's Docket image, not the desktop launcher's bitmap.
     const docket=readFileSync(new URL('../desks/libirl/desk.docket-0',import.meta.url),'utf8')
     const route='/apps/libirl/isle-of-babel.webp'
-    if(!docket.includes(`image+'${route}'`) || !docket.includes('site+/apps/libirl'))throw Error('Missing Isle of Babel tile or app route')
+    // People browsing before they install have no copy of the app, so the tile is on GitHub, pinned to a commit.
+    if(!/image\+'https:\/\/raw\.githubusercontent\.com\/mogreb-nocter\/libirl\/[0-9a-f]{40}\/art\/isle-of-babel\.webp'/.test(docket) || !docket.includes('site+/apps/libirl'))throw Error('Missing Isle of Babel tile or app route')
     // A long cord in the docket takes a busy planet past the runner's 30-second limit.
-    if(docket.length>4096)throw Error('Serve the tile image from the app, not from inside the docket')
+    if(docket.length>4096)throw Error('Link to the tile image; do not embed it in the docket')
     const agent=readFileSync(new URL('../desks/libirl/app/libirl.hoon',import.meta.url),'utf8')
     if(!agent.includes(`=('${route}' url.request.req)`))throw Error('The agent does not serve the tile image')
     const art=readFileSync(new URL('../art/isle-of-babel.webp',import.meta.url))

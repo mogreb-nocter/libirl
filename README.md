@@ -59,6 +59,7 @@ Everything you save is kept by the Libirl agent on **your own ship**, inside its
 | Books scanned but not yet added, theme choice | That browser only | |
 
 - When you look up an ISBN, that number goes to Open Library from your browser. Nothing else about your library is sent.
+- Landscape loads the app's tile picture from this GitHub repository. That request says nothing about your library.
 - **Import / export** saves books, notes, text documents and shelves as one unencrypted file. It does **not** include PDF or EPUB files, or letters. Keep your originals.
 - There is no screen yet that lists stored files and their sizes, and a PDF cannot yet be attached privately to a book.
 - Back up the ship itself to keep everything. Whoever runs the computer your ship lives on, including a hosting company, has access to its files.

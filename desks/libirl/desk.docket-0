@@ -1,10 +1,10 @@
 :~  title+'libirl'
     info+'A personal library, private notes and shelves shared between ships.'
     color+0x10.191b
-    image+'/apps/libirl/isle-of-babel.webp'
+    image+'https://raw.githubusercontent.com/mogreb-nocter/libirl/a6a30bc91396a5dc749feb57305dccc7564e8384/art/isle-of-babel.webp'
     base+'libirl'
     site+/apps/libirl
     version+[0 1 0]
-    website+'https://urbit.org'
+    website+'https://github.com/mogreb-nocter/libirl'
     license+'MIT'
 ==
