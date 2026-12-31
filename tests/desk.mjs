@@ -311,10 +311,11 @@ try{
     if(result.result.value!=='PASS')throw Error(result.exceptionDetails?.exception?.description||'test did not finish')
     // Landscape consumes the ship's Docket image, not the desktop launcher's bitmap.
     const docket=readFileSync(new URL('../desks/libirl/desk.docket-0',import.meta.url),'utf8')
-    const image=docket.match(/^[ \t]*image\+'(data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+)'$/m)?.[1]
-    if(!image || !docket.includes('site+/apps/libirl'))throw Error('Missing Landscape art or app route')
-    const svg=readFileSync(new URL('../art/pharos.svg',import.meta.url))
-    if(image.split(',')[1]!==svg.toString('base64'))throw Error('Docket image differs from art/pharos.svg')
+    const image=docket.match(/^[ \t]*image\+'(data:image\/webp;base64,[A-Za-z0-9+/=]+)'$/m)?.[1]
+    if(!image || !docket.includes('site+/apps/libirl'))throw Error('Missing embedded Isle of Babel painting or app route')
+    const art=readFileSync(new URL('../art/isle-of-babel.webp',import.meta.url))
+    if(image.split(',')[1]!==art.toString('base64'))throw Error('Docket image differs from art/isle-of-babel.webp')
+    if(image.length>48*1024)throw Error('Keep the inline Landscape image under 48 KiB')
     const tile=await call('Runtime.evaluate',{awaitPromise:true,expression:`(async()=>{
       const icon=new Image();icon.src=${JSON.stringify(image)};await icon.decode()
       return icon.naturalWidth>0 && icon.naturalWidth===icon.naturalHeight
