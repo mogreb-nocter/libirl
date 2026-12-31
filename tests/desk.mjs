@@ -311,11 +311,16 @@ try{
     if(result.result.value!=='PASS')throw Error(result.exceptionDetails?.exception?.description||'test did not finish')
     // Landscape consumes the ship's Docket image, not the desktop launcher's bitmap.
     const docket=readFileSync(new URL('../desks/libirl/desk.docket-0',import.meta.url),'utf8')
-    const image=docket.match(/^[ \t]*image\+'(data:image\/webp;base64,[A-Za-z0-9+/=]+)'$/m)?.[1]
-    if(!image || !docket.includes('site+/apps/libirl'))throw Error('Missing embedded Isle of Babel painting or app route')
+    const route='/apps/libirl/isle-of-babel.webp'
+    if(!docket.includes(`image+'${route}'`) || !docket.includes('site+/apps/libirl'))throw Error('Missing Isle of Babel tile or app route')
+    // A long cord in the docket takes a busy planet past the runner's 30-second limit.
+    if(docket.length>4096)throw Error('Serve the tile image from the app, not from inside the docket')
+    const agent=readFileSync(new URL('../desks/libirl/app/libirl.hoon',import.meta.url),'utf8')
+    if(!agent.includes(`=('${route}' url.request.req)`))throw Error('The agent does not serve the tile image')
     const art=readFileSync(new URL('../art/isle-of-babel.webp',import.meta.url))
-    if(image.split(',')[1]!==art.toString('base64'))throw Error('Docket image differs from art/isle-of-babel.webp')
-    if(image.length>48*1024)throw Error('Keep the inline Landscape image under 48 KiB')
+    const served=readFileSync(new URL('../desks/libirl/app/libirl/isle-of-babel.webp',import.meta.url))
+    if(!served.equals(art))throw Error('Served tile differs from art/isle-of-babel.webp')
+    const image='data:image/webp;base64,'+served.toString('base64')
     const tile=await call('Runtime.evaluate',{awaitPromise:true,expression:`(async()=>{
       const icon=new Image();icon.src=${JSON.stringify(image)};await icon.decode()
       return icon.naturalWidth>0 && icon.naturalWidth===icon.naturalHeight

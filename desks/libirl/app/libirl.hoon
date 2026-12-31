@@ -3,6 +3,7 @@
 /-  *libirl
 /+  default-agent, dbug, server, post
 /*  page  %html  /app/libirl/index/html
+/*  isle  %webp  /app/libirl/isle-of-babel/webp
 |%
 ::  Saved state. Never edit a version that has run on a ship you care about:
 ::  add a version beside it and convert in +on-load.
@@ -889,6 +890,9 @@
     %+  give-simple-payload:app:server  id
     %+  require-authorization-simple:app:server  req
     ?.  =(%'GET' method.request.req)  [[405 ~] ~]
+    ::  The Landscape tile. Inside the docket, it is too slow to parse.
+    ?:  =('/apps/libirl/isle-of-babel.webp' url.request.req)
+      [[200 ~[['content-type' 'image/webp'] max-1-da:gen:server]] `isle]
     (html-response:gen:server (as-octs:mimes:html page))
   ==
 ++  on-watch

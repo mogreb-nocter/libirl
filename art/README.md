@@ -2,7 +2,7 @@
 
 The Libirl Landscape image adapts Arnold Böcklin’s *Die Toteninsel III* (1883), Alte Nationalgalerie, Berlin, from a public-domain reproduction.[1] The square composition extends the water and blends sections of the original sky above the cypresses. A passage of hexagonal, book-lined rooms opens behind the landing, a nod to Jorge Luis Borges’s *The Library of Babel*. The left cliff bears the Hoon runes `|%` (a core) and `++` (an arm). The gate rune `|=` is cut into the right cliff.
 
-`isle-of-babel.webp` is the 512 × 512 tile. Its bytes are embedded in `desks/libirl/desk.docket-0` as a WebP data URI, not loaded from an image host. Keep the two copies in sync. `node tests/desk.mjs 390` checks the actual Docket image, app route, encoded size and browser decode. The edition shown in the Landscape grid is independent of the desktop launcher’s own icon.
+`isle-of-babel.webp` is the 512 × 512 tile. The app serves an identical copy, `desks/libirl/app/libirl/isle-of-babel.webp`, at `/apps/libirl/isle-of-babel.webp`, and `desk.docket-0` points there. No outside image host is involved. Keep the two copies in sync. Do not embed the image in the docket: parsing a long cord on a planet takes longer than the release tools allow. `node tests/desk.mjs 390` checks the tile address, app route, matching bytes and browser decode. The edition shown in the Landscape grid is independent of the desktop launcher’s own icon.
 
 ## Sources
 
