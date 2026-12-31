@@ -44,6 +44,38 @@ function exercise(){
       check(document.documentElement.scrollWidth<=document.documentElement.clientWidth,'mobile overflow')
     }
     check(window.libirlSeal('~sampel-palnet').querySelectorAll('path,circle').length>8,'planet lost internal sigil linework')
+    // A section switch must not move, hide or resize the five top controls.
+    const idsNav=['view-republic','view-curated','visit-open','post-open','accession-open']
+    const rail=()=>idsNav.map(id=>{const {x,y,width,height}=$(id).getBoundingClientRect();return [x,y,width,height]})
+    const baseRail=rail()
+    const section=(id,title)=>{
+      click(id)
+      const name=$(id).textContent.trim()
+      check(rail().every((b,i)=>b[2]>=44 && b[3]>=44 && b.every((v,j)=>Math.abs(v-baseRail[i][j])<1)),name+' moved or hid navigation: '+JSON.stringify([baseRail,rail()]))
+      check(idsNav.filter(key=>$(key).getAttribute('aria-pressed')==='true').join()===id,name+' active state')
+      check($('library-heading').checkVisibility() && $('library-heading').textContent===title,name+' heading')
+      check($('theme-open').checkVisibility() && !document.querySelector('dialog[open]'),name+' is not a page')
+      check(document.documentElement.scrollWidth<=innerWidth,name+' page overflow')
+    }
+    section('visit-open','Visit')
+    check(!$('library-search').checkVisibility() && $('visit-ship').checkVisibility(),'visit form mixed with library')
+    click('accession-open');click('accession-close');check($('visit-ship').checkVisibility(),'add lost visit')
+    section('view-curated','Shelves')
+    check(!$('visit-ship').checkVisibility(),'leaked visit')
+    emit('/journeys',{serial:1,received:[{id:1,peer:'~zod',title:'Test passage',stage:'offered'}],sent:[]})
+    section('post-open','Letters')
+    document.querySelector('#letters-view .post-line').click()
+    check($('postdesk').open && $('post-body').textContent.includes('Test passage'),'open invitation')
+    click('post-close');check($('letters-view').checkVisibility(),'lost inbox')
+    click('post-compose')
+    const draft=$('post-body').querySelector('textarea')
+    draft.value='Keep this draft'
+    emit('/journeys',{serial:2,received:[],sent:[]})
+    check(draft.isConnected && draft.value==='Keep this draft','incoming mail replaced draft')
+    click('post-close')
+    section('view-republic','Library')
+    click('flip-library');section('visit-open','Visit');section('view-republic','Catalogue');click('flip-library')
+    check(!sent.some(x=>x.json?.post||x.json?.enclose),'navigation sent a letter')
     $('ship').textContent='~nec';reg([row],[note])
     check($('card-open').querySelector('.ship-seal'),'missing ship seal')
     let shared
@@ -91,6 +123,12 @@ function exercise(){
       check($('accession-drawer').getBoundingClientRect().bottom<=346&&$('title').getBoundingClientRect().bottom<=345,'keyboard covers field')
       delete vv.height;vv.dispatchEvent(new Event('resize'));$('title').blur()
     }
+    check(['scan-camera','scan-photos','review','archive-open'].every(id=>{
+      const style=getComputedStyle($(id))
+      return style.borderTopWidth==='0px' && style.backgroundColor==='rgba(0, 0, 0, 0)' && $(id).offsetHeight>=44
+    }),'intake tools lost flat tap targets')
+    const entry=$('review').closest('.prompt')
+    check(entry.scrollWidth<=entry.clientWidth+1 && $('review').scrollWidth<=$('review').clientWidth+1,'intake action clipped')
     check($('scan-camera').offsetWidth,'camera hidden');click('scan-camera')
     for(let i=0;i<100&&!$('scan-video').srcObject;i++)await new Promise(done=>setTimeout(done,20))
     const track=$('scan-video').srcObject?.getVideoTracks()[0];check(track,'camera stream')
@@ -186,8 +224,20 @@ function exercise(){
     recover.click();check($('leaf-desk').open&&$('leaf-body').value===note.body,'recover as private draft')
     check(!sent.some(s=>s.action==='poke'),'unexpected ship write')
     $('leaf-desk').close()
+    section('visit-open','Visit')
+    window.libirlSetConnection('connected')
+    $('visit-ship').value='~zod';$('visit-form').requestSubmit()
+    const watch=sent.findLast(x=>x.path==='/visits')
+    check(watch,'missing visit watch')
+    window.libirlVisitMessage({id:watch.id,response:'subscribe',ok:'ok'})
+    emit('/visits',{index:{owner:'~zod',status:'active',shelves:[]},shelf:null})
+    check($('visit-change').checkVisibility() && $('visit-owner').textContent==='~zod' && !$('visit-ship').checkVisibility(),'guest controls missing')
+    section('view-curated','Shelves')
+    check(sent.filter(x=>x.json?.['visit-close']==='~zod').length===1,'leaving a visit must close exactly once')
+    section('view-republic','Library')
     emit('/journeys',{received:[],sent:[],serial:0,failure:''})
-    window.libirlRenderVisitReading({owner:'~zod',shelf:1,revision:1,title:'Test',positions:[{selection:1,title:'Example'}]})
+    window.libirlRenderVisitReading({owner:'~zod',shelf:1,revision:1,title:'Test',positions:[{selection:1,title:'Example',year:'1982'}]})
+    check($('visit-shelf').querySelector('.jacket-year')?.textContent==='1982','visitor jacket lost its edition year')
     $('visit-shelf').querySelector('.write-letter').click()
     const compose=$('post-body');check($('postdesk').open&&compose.querySelector('input').value==='~zod','recipient')
     compose.querySelector('textarea').value='Read this'
