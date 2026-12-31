@@ -15,7 +15,8 @@ Libirl is a place to keep the books you own or want to remember, the notes you m
 The current build includes:
 
 - A library with **Covers** and **Catalogue** views.
-- Manual and reviewed accession flows for books and editions.
+- Adding a book in two taps: scan its barcode, check the card, add it. Full bibliographic details stay optional.
+- Installing on a phone from Chrome.
 - Private locations, notes, documents, and reading records.
 - Curated shelves with explicit audiences rather than an automatic public profile.
 - Ship-to-ship visits and letter workflows, with authorization checks on the agent.
@@ -36,6 +37,23 @@ A conventional library app usually owns a database on a service. Libirl instead 
 | The frontend is the product | The frontend is a replaceable presentation of ship-backed records | A new interface need not mean reconstructing the library from scratch. |
 | The central service is required for ordinary use | The ship can serve the library itself | The core instrument does not depend on a hosted backend for its basic records. |
 | Data is often trapped in one app | Typed records, marks, pokes, scries, and versioned state support other consumers | Other authorized tools can use the library without scraping a web page. |
+
+### Where your books and files live
+
+Everything you save is kept by the Libirl agent on **your own ship**, inside its pier. There is no Libirl server. Installing the app from another ship delivers code, not data, and the publisher gets no access to your library. Updates do arrive from the publisher automatically, so installing also means trusting their future versions.
+
+| What | Where it is kept | Limit |
+| --- | --- | --- |
+| Books, locations, notes, shelves, reading history | Your ship | None set by Libirl |
+| Private text documents (TXT, Markdown) | Your ship, attached to a book | 64 KiB each |
+| PDF, EPUB and text files posted to a shared shelf or enclosed in a letter | Your ship | 10 MiB each, 32 MiB for all of them together |
+| A file someone else opens from your shelf | Fetched from your ship; saved on their device if they download it | |
+| Books scanned but not yet added, theme choice | That browser only | |
+
+- When you look up an ISBN, that number goes to Open Library from your browser. Nothing else about your library is sent.
+- **Import / export** saves books, notes, text documents and shelves as one unencrypted file. It does **not** include PDF or EPUB files, or letters. Keep your originals.
+- There is no screen yet that lists stored files and their sizes, and a PDF cannot yet be attached privately to a book.
+- Back up the ship itself to keep everything. Whoever runs the computer your ship lives on, including a hosting company, has access to its files.
 
 Urbit does **not** automatically solve offline peers, consensus, moderation, or revocation. A ship can be unavailable, updates can be delayed, and revoking future access cannot take back copies already received. Libirl documents those limits rather than hiding them.
 

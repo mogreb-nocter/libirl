@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-title" content="Libirl">
 <link rel="manifest" href="/apps/libirl/manifest.json" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="/apps/libirl/isle-of-babel.webp">
+<link rel="apple-touch-icon" href="/apps/libirl/icon.webp">
 <title>%libirl · The living library</title>
 <style>
   /* One palette across the library; local theme variables may override it. */
@@ -21,9 +21,10 @@
   }
   * { box-sizing: border-box }
   [hidden] { display:none !important }
-  ::selection, button:hover, button:focus-visible, summary:hover, summary:focus-visible, .selected {
-    background:var(--ink); color:var(--paper);
-  }
+  /* Text marks actions. A control never becomes a solid block: on a phone :hover
+     stays after the tap, and any later colour rule then leaves the label unreadable. */
+  ::selection { background:color-mix(in srgb, var(--accent) 34%, var(--paper)); color:var(--ink) }
+  button:is(:hover,:focus-visible), summary:is(:hover,:focus-visible), .selected { color:var(--accent) }
   body {
     background:var(--paper); width:min(100% - 32px, 76rem); margin:clamp(16px,4vh,60px) auto;
     padding:0 clamp(14px,3vw,32px); border:1px solid var(--ink);
@@ -96,7 +97,6 @@
   .pile-item .meta { grid-column:2/4 }
   .pile-item .commands { grid-column:2/4; margin-top:3px }
   .pile-item button { font-size:11px; padding:3px 7px }
-  .pile-item.deferred { opacity:.65 }
   #match-panel { border:1px dashed var(--rule); padding:10px; margin:10px 0 }
   #match-panel h3 { margin-top:0 }
   #matches { display:grid; gap:6px }
@@ -136,8 +136,8 @@
   .library-header button,.library-toolbar button { border:0; color:var(--quiet); font:12px var(--mono); padding:7px; background:none }
   .library-header button:is(:hover,:focus-visible,[aria-pressed=true]),.library-toolbar button:hover { color:var(--accent) }
   .view-switch button[aria-pressed=true] { box-shadow:inset 0 -1px var(--accent) }
-  #accession-open { background:var(--accent);color:var(--paper);border-radius:50%;width:33px;height:33px;padding:0;font:24px var(--mono);margin-left:8px }
-  #accession-open:hover { background:var(--ink) }
+  #accession-open { background:none;color:var(--accent);border-radius:50%;width:33px;height:33px;padding:0;font:24px var(--mono);margin-left:8px }
+  #accession-open:hover { background:none }
   #drafts { font-size:11px; color:var(--accent) }
   .banner { padding:18px 0; justify-content:space-between; gap:4px; overflow:hidden }
   .banner h1 { font:700 clamp(38px,7.65vw,87px)/.93 var(--sans); letter-spacing:-.065em; margin:0; color:var(--ink) }
@@ -187,7 +187,7 @@
   .manual-title { display:flex;align-items:center;gap:12px;font-weight:bold;font-size:14px }
   .manual-title-text { min-width:0 }
   .manual-credit { font-weight:400; display:block; font-size:12px; margin-top:3px }
-  .manual-row:is(:hover,.selected) { background:var(--ink); color:var(--paper) }
+  .manual-row:is(:hover,.selected) { background:none; color:var(--accent) }
   .library-empty { padding:42px 0; text-align:center }
   .library-empty svg { display:none }
   .empty-title { font:600 24px var(--sans) }
@@ -353,11 +353,11 @@
   .curated-position-number { align-self:start; font-size:13px }
   .curated-position-art { display:grid; place-items:center; width:100%; aspect-ratio:.76; padding:11%; color:var(--cover-ink); background:linear-gradient(90deg,#0003,transparent 4%,#fff2 5%,transparent 7%),var(--cover-paper) }
   .curated-inscription { white-space:pre-wrap; overflow-wrap:anywhere; border:0; padding:0; margin:14px 0 0; font:16px/1.45 var(--sans) }
-  .curated-toolbar button:hover,.shelf-add:hover,.include-field:hover { color:var(--paper); background:var(--ink) }
+  .curated-toolbar button:hover,.shelf-add:hover,.include-field:hover { color:var(--accent); background:none }
   .include-field { width:fit-content; max-width:100%; white-space:normal; overflow-wrap:anywhere; font:11px var(--mono); color:var(--accent); margin-top:5px }
   .shelf-edit-detail-grid label { min-width:0 }
   .shelf-edit-selection select { min-width:0; width:100% }
-  #shelf-save { background:var(--accent); color:var(--paper) }
+  #shelf-save { background:none; color:var(--accent) }
   #shelf-form .commands { position:sticky; bottom:0; background:var(--paper); padding:12px 0; border-top:1px solid var(--rule) }
   @media(max-width:540px){ .curated-position { gap:9px; grid-template-columns:2ch minmax(0,1fr) 68px } .curated-shelf-heading {grid-template-columns:1fr} .curated-position-art {align-self:start} .curated-toolbar {gap:6px} .curated-shelf-title {font-size:32px} }
   /* LAB 05: another ship is a guest in a reading room, not an editor. */
@@ -370,7 +370,7 @@
   .visit-entry form { max-width:min(480px,64%); }
   .visit-plate { float:right; width:27%; margin:1% 2% 0 0; color:var(--accent); }
   .visit-kicker { color:var(--accent); font:11px var(--mono); text-transform:uppercase; letter-spacing:.16em; margin-bottom:22px; }
-  #visit-form button { background:var(--accent); color:var(--paper); padding:11px 22px; }
+  #visit-form button { background:none; color:var(--accent); padding:11px 22px; }
   #visit-form input { font:20px var(--mono); }
   #visit-form .field { min-width:0; }
   @media(max-width:540px){ .visit-plate { width:19%; } .visit-entry form { max-width:100%; } }
@@ -425,8 +425,8 @@
   body.empty-house:not(.curated-mode):not(.visit-mode) .library-main { display:grid; align-items:center; border-top:1px solid var(--rule) }
   .empty-actions { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:24px; flex-wrap:wrap }
   .empty-actions button,.copy-select { font:12px var(--mono); padding:10px 15px; border:1px solid var(--rule); }
-  .empty-actions .primary-volume { background:var(--accent); color:var(--paper); }
-  .empty-actions button:hover { color:var(--paper);background:var(--ink) }
+  .empty-actions .primary-volume { background:none; color:var(--accent); }
+  .empty-actions button:hover { color:var(--accent);background:none }
   .edition-line { color:var(--quiet); font:12px/1.5 var(--mono); margin-top:16px; overflow-wrap:anywhere }
   .copy-select { display:block; margin-top:20px; max-width:100%; color:var(--ink); background:var(--paper); }
   .ledger summary { padding:18px 0; color:var(--accent); font:13px var(--mono); cursor:pointer }
@@ -465,13 +465,13 @@
   #visit-shelf-tabs.directory button {display:grid;grid-template-columns:3ch 1fr auto;gap:clamp(8px,2vw,24px);align-items:center;text-align:left;white-space:normal;padding:24px 10px;color:var(--ink);background:transparent;border-bottom:1px solid var(--rule);font:500 clamp(19px,2.6vw,29px)/1.16 var(--sans);letter-spacing:-.035em}
   #visit-shelf-tabs.directory bdi {overflow-wrap:anywhere}
   #visit-shelf-tabs.directory span {font:12px var(--mono);letter-spacing:0;color:var(--accent)}
-  #visit-shelf-tabs.directory button:is(:hover,:focus-visible) {background:var(--ink);color:var(--paper)}
+  #visit-shelf-tabs.directory button:is(:hover,:focus-visible) {background:none;color:var(--accent)}
   #visit-shelf-tabs.directory button:is(:hover,:focus-visible) span {color:inherit}
   @media(max-width:520px){#visit-shelf-tabs.directory button {padding:18px 4px;grid-template-columns:1fr auto}#visit-shelf-tabs.directory span:first-child {display:none}}
   #visit-reading #visit-shelf-tabs { flex-basis:auto; }
   #visit-view .visit-top #visit-refresh { border:0; color:var(--quiet); padding:5px 0; }
   #visit-view .visit-top #visit-refresh:hover { color:var(--accent); background:none }
-  .index-mode .manual-row.selected { background:var(--accent); color:var(--paper) }
+  .index-mode .manual-row.selected { background:none; color:var(--accent) }
   .index-mode .manual-row.selected * { color:inherit }
   .detail-copy .detail-title { text-transform:none; text-wrap:balance; }
   .library-mode:has(#copy-detail:not([hidden])) .library-footer .library-hint:first-child {display:none}
@@ -481,7 +481,7 @@
   .manual-row,.book-card { scroll-margin-block:12px 68px }
   #flip-library { color:var(--accent); background:none; border:0; padding:4px; font:12px var(--mono) }
   #flip-library kbd { border:1px solid var(--accent); padding:0 4px; margin-right:3px }
-  #flip-library:hover kbd,#flip-library:focus-visible kbd { background:var(--accent); color:var(--paper) }
+  #flip-library:hover kbd,#flip-library:focus-visible kbd { background:none; color:var(--accent) }
   #series-picker:not([hidden]),#series-run { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; }
   #series-picker { font:12px var(--mono); padding:12px 0; border-bottom:1px solid var(--rule); color:var(--quiet) }
   #series-lens { width:auto; max-width:min(100%,34ch); font:inherit; color:var(--ink); background:var(--paper); border:0; padding:4px 0 }
@@ -553,7 +553,7 @@
   #leaf-desk #leaf-at {flex:1 1 185px}
   #leaf-desk textarea {display:block;width:100%;resize:vertical;font:17px/1.5 var(--sans);margin:15px 0}
   #leaf-desk #leaf-quote,.leaf-entry blockquote {border-left:2px solid var(--accent);padding-left:14px;color:var(--quiet)}
-  #leaf-save,#common-open {background:var(--ink);color:var(--paper);padding:9px 13px;font:13px var(--mono)}
+  #leaf-save,#common-open {background:none;color:var(--accent);padding:9px 13px;font:13px var(--mono)}
   #leaf-message {flex:1;min-width:120px}
   .common-book {margin:24px 0}.common-book summary {cursor:pointer}
   .leaf-entry {padding:18px 0;border-top:1px solid var(--rule);margin-top:16px;overflow-wrap:anywhere}
@@ -653,7 +653,7 @@
   #file-name {font:600 20px/1.2 var(--sans);overflow-wrap:anywhere}
   #file-scope {font:15px/1.5 var(--sans);margin:16px 0}
   #file-dialog .commands {justify-content:space-between}
-  #file-accept {background:var(--ink);color:var(--paper)}
+  #file-accept {background:none;color:var(--accent)}
   .bin-item {display:block;width:100%;text-align:left;overflow-wrap:anywhere;padding:12px}
   #bin-open,.trash-copy {font:12px var(--mono);border:0;color:var(--quiet);background:none}
   #bin-open[hidden] {display:none}
@@ -685,7 +685,7 @@
   .pile-item .pile-title {font:500 16px/1.25 var(--sans)}
   .pile-item .pile-actions {gap:4px;margin:0;flex-wrap:wrap}
   .pile-item .pile-actions button {font:12px var(--mono);padding:5px;border:none;color:var(--quiet)}
-  .pile-item .pile-actions button:hover {background:var(--ink);color:var(--paper)}
+  .pile-item .pile-actions button:hover {background:none;color:var(--accent)}
   #camera-lab summary {font-size:13px;color:var(--quiet)}
   #accession-drawer #scan-message {color:var(--accent)}
   @media(max-width:560px){#theme-picker{margin:auto auto 2vh;max-height:60svh}.banner .imprint{gap:8px}.library-footer{gap:4px 10px}}
@@ -705,7 +705,7 @@
   #leaf-desk #leaf-types:has(button:not([hidden])) {padding-bottom:5px}
   #leaf-desk #leaf-types:not(:has(button:not([hidden]))) {display:none}
   #leaf-desk[data-pane=writing] #leaf-body {min-height:9em;font:18px/1.6 var(--sans)}
-  #leaf-desk #doc-file {background:var(--ink);color:var(--paper);padding:10px 14px}
+  #leaf-desk #doc-file {background:none;color:var(--accent);padding:10px 14px}
   .common-book .lead-note {border-top-color:var(--accent)}
   .lead-note .leaf-index,.pin-status {color:var(--accent);font:12px var(--mono)}
   .common-book .entry-menu summary {cursor:pointer;list-style:none;color:var(--quiet);letter-spacing:2px;padding:4px 1px}
@@ -719,7 +719,7 @@
   #postdesk h2 {font:600 clamp(23px,4vw,34px)/1 var(--sans);letter-spacing:-.04em;margin:0}
   #postdesk small,.post-kicker {font:12px/1.5 var(--mono);color:var(--accent)}
   #postdesk button,.send-passage {background:none;color:var(--ink);padding:9px 12px;border:1px solid var(--rule);font:13px var(--mono)}
-  #postdesk button:hover,#postdesk .strong,.send-passage:hover {background:var(--ink);color:var(--paper)}
+  #postdesk button:hover,#postdesk .strong,.send-passage:hover {background:none;color:var(--accent)}
   #postdesk button:disabled {opacity:.5}
   #postdesk .post-line {display:grid;grid-template-columns:auto 1fr auto;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);padding:15px 4px;overflow-wrap:anywhere}
   #postdesk .post-line:hover small {color:inherit}
@@ -748,7 +748,7 @@
   #postdesk .post-back {margin-top:10px}
   #postdesk .post-actions {justify-content:space-between;margin:18px 0 4px}
   #postdesk .strong {padding:12px 16px}
-  #postdesk .strong:hover {background:var(--accent);color:var(--paper)}
+  #postdesk .strong:hover {background:none;color:var(--accent)}
   #postdesk .post-section {margin:26px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule);font:13px var(--mono);color:var(--quiet)}
   #postdesk .post-section+p {color:var(--quiet);font-size:15px}
   .post-route,.post-meta {display:grid;gap:18px;align-items:center;grid-template-columns:1fr auto 1fr}
@@ -768,11 +768,6 @@
   #postdesk[data-page=card] p {font:12px/1.5 var(--mono);color:var(--quiet)}
   @media(max-width:560px){.post-route,.post-meta{grid-template-columns:1fr;gap:0}.post-route>span{display:none}#postdesk .post-route svg{width:22px}#postdesk label{margin:7px 0}.post-route>div{padding:8px 0}#postdesk .post-line{grid-template-columns:28px 1fr auto}}
 
-  #edition-prompt {margin:12px 0;padding:0 12px;border-left:2px solid var(--accent)}
-  #edition-actions:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:5px 0}
-  #lookup-notice {font:13px/1.4 var(--sans);color:var(--quiet)}
-  #edition-prompt #lookup {color:var(--paper);background:var(--ink);padding:8px 12px}
-  #edition-prompt #next-draft {border:0;padding:6px 0;color:var(--quiet);text-decoration:underline;text-underline-offset:3px}
   .workbench {width:min(92vw,590px);max-height:86dvh;overflow:auto;padding:clamp(16px,4vw,32px);background:var(--paper);color:var(--ink);border:1px solid var(--rule);font:15px/1.5 var(--sans)}
   .workbench::backdrop {background:#0009}
   .workbench header {display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -784,8 +779,8 @@
   .workbench input[type=checkbox] {width:auto;accent-color:var(--accent)}
   .workbench button,#assist-open {font:13px var(--mono);padding:8px 10px}
   .workbench .recover-note {display:block;width:100%;text-align:left;margin:5px 0;overflow-wrap:anywhere}
-  .workbench .accept {color:var(--paper);background:var(--ink)}
-  .workbench button:hover:not(:disabled) {color:var(--paper);background:var(--accent)}
+  .workbench .accept {color:var(--accent);background:none}
+  .workbench button:hover:not(:disabled) {color:var(--accent);background:none}
   .workbench [role=status]:not(:empty) {color:var(--accent)}
   /* Keep the identity and navigation stable as the reader changes views. */
   .library-header {padding-block:8px;gap:10px;flex-wrap:wrap}
@@ -925,7 +920,7 @@
     html body :is(#file-dialog,#theme-picker)[open] {height:fit-content;top:var(--visible-top,0px);bottom:auto}
 
     .library-header .top-actions button:not(#accession-open) {font:500 clamp(13px,3.9vw,16px)/1 var(--sans);letter-spacing:-.02em}
-    .library-header #accession-open {background:var(--accent);color:var(--paper)}
+    .library-header #accession-open {background:none;color:var(--accent)}
     .library-header #card-open #ship {font-size:14px}
     .library-grid {gap:24px 18px}
     .library-toolbar {flex-wrap:wrap;gap:6px}
@@ -936,7 +931,7 @@
     #accession-form .prompt {gap:8px;display:flex}
     #accession-form #title {min-width:0;flex:1;width:0}
 
-    #accession-form>.scan-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+    #more-ways .scan-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
 
     #accession-form #details .detail-grid,#correct-dialog .detail-grid {grid-template-columns:minmax(0,1fr);gap:14px}
     #accession-drawer summary {line-height:46px}
@@ -1211,9 +1206,9 @@
   body.library-mode dialog:is(#postdesk,#shelf-editor,#shelf-picker,#accession-drawer,#leaf-desk,#theme-picker,#file-dialog,#correct-dialog,#correspond,.workbench) button:not(.scheme):not(.card-pick) {
     min-height:44px;min-width:44px;max-width:100%;padding:6px 0;border:0;background:none;color:var(--ink);font:500 14px/1.35 var(--sans);overflow-wrap:anywhere
   }
-  body.library-mode dialog[id] :is(#correct-save,#lookup,#lookup-apply,#leaf-save,#letter-copy,#shelf-picker-new),
+  body.library-mode dialog[id] :is(#correct-save,#lookup,#leaf-save,#letter-copy,#shelf-picker-new),
   body.library-mode dialog:is(#postdesk,.workbench) button:is(.strong,.accept):not(:disabled):not(.scheme) {color:var(--accent);font-weight:650}
-  body.library-mode #accession-drawer #review,body.library-mode #accession-form #scan-camera,body.library-mode #shelf-form :is(#shelf-save,#shelf-add-selection) {color:var(--accent);font-weight:650}
+  body.library-mode #accession-drawer #review,body.library-mode #shelf-form :is(#shelf-save,#shelf-add-selection) {color:var(--accent);font-weight:650}
   body.library-mode dialog:is(#postdesk,#accession-drawer,#shelf-editor,#leaf-desk,#theme-picker,.workbench) button:not(:disabled):not(.scheme):hover {color:var(--accent);text-decoration:underline;text-underline-offset:5px;background:none}
   body.library-mode dialog button:focus-visible {outline:2px solid var(--accent);outline-offset:1px}
   body.library-mode dialog button:disabled {opacity:.52}
@@ -1226,7 +1221,6 @@
   body.library-mode dialog :is(input,textarea)::placeholder {color:var(--quiet);opacity:1}
   body.library-mode dialog :is(#post-body,#shelf-form) textarea {display:block;width:100%;resize:vertical;margin:4px 0 16px}
   body.library-mode #postdesk header,body.library-mode #accession-drawer .accession-header {border-bottom:1px solid var(--rule);padding-block:12px}
-  body.library-mode #accession-drawer #intake-summary:has(#pile-status:empty) {display:none}
   body.library-mode #accession-drawer .intake-guide {font:400 15px/1.45 var(--sans);color:var(--quiet);margin:16px 0 8px;max-width:48ch}
   body.library-mode #accession-drawer #accession-form #title {flex:1 1 0;width:0;min-width:0;border:0;outline:0;min-height:48px;font:500 19px/1.3 var(--sans)}
   body.library-mode #accession-drawer .prompt {border-bottom:1px solid var(--field-rule);display:flex;align-items:center;padding:0;gap:12px}
@@ -1234,8 +1228,8 @@
   body.library-mode #accession-form #review {flex:0 0 auto;white-space:nowrap}
   body.library-mode #copy-detail .shelf-add {min-height:44px;font:600 14px/1.4 var(--sans);border:0;padding:0;background:none;color:var(--accent)}
   body.library-mode #copy-detail .shelf-add:hover {text-decoration:underline;text-underline-offset:5px}
-  body.library-mode #accession-form>.scan-tools {margin:8px 0 12px;gap:0 20px;justify-content:space-between}
-  body.library-mode #accession-form>.scan-tools button {text-align:left}
+  body.library-mode #more-ways .scan-tools {margin:8px 0 12px;gap:0 20px;justify-content:space-between}
+  body.library-mode #more-ways .scan-tools button {text-align:left}
   body.library-mode #accession-drawer #details,body.library-mode #accession-drawer #register-section {border-top:1px solid var(--rule);margin:0;padding:0}
   body.library-mode #accession-drawer summary,body.library-mode #shelf-form summary,body.library-mode .workbench summary {font:550 15px/1.35 var(--sans);padding:12px 0;min-height:44px;box-sizing:border-box;margin:0}
   body.library-mode #shelf-form .commands {gap:0 18px;border-top:1px solid var(--rule);padding-block:8px}
@@ -1269,7 +1263,7 @@
     body.library-mode #shelf-form :is(.shelf-scroll,.accession-header,.commands,#shelf-error) {padding-inline:0}
     body.library-mode #shelf-form .accession-header,body.library-mode #postdesk header,body.library-mode #accession-drawer .accession-header {padding-block:6px 10px}
     body.library-mode #shelf-form .shelf-scroll {padding-block:12px 24px}
-    body.library-mode #accession-form>.scan-tools {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+    body.library-mode #more-ways .scan-tools {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
     body.library-mode #accession-drawer .intake-guide {margin-block:14px 10px}
     body.library-mode .folio-tools {gap:0 14px}
   }
@@ -1350,6 +1344,57 @@
   @media(max-width:360px){
     body.library-mode .library-header .top-actions button {font-size:12px}
     body.library-mode .library-header .top-actions #post-open {padding-inline-end:17px}
+  }
+  /* Adding a book: one step on screen, one leading action, everything else quiet. */
+  #accession-drawer[data-step=start] [data-at]:not([data-at~=start]),
+  #accession-drawer[data-step=edit] [data-at]:not([data-at~=edit]),
+  #accession-drawer[data-step=find] :is(#accession-form,[data-at]:not([data-at~=find])),
+  #accession-drawer[data-step=book] :is(#accession-form,[data-at]:not([data-at~=book])),
+  #accession-drawer[data-step=done] :is(#accession-form,[data-at]:not([data-at~=done])) {display:none!important}
+  body.library-mode #accession-drawer[data-step] button.lead.lead {
+    display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:19px 0;margin:0;text-align:start;
+    border-bottom:1px solid var(--field-rule);color:var(--accent);font:650 clamp(20px,5.6vw,24px)/1.15 var(--sans);letter-spacing:-.03em
+  }
+  body.library-mode #accession-drawer[data-step] button.lead.lead:not(:disabled)::after {content:'→';font-weight:400}
+  body.library-mode #accession-drawer[data-step] button.lead.lead.quiet {color:var(--ink);font-weight:500;font-size:18px}
+  body.library-mode #accession-drawer[data-step] button.lead.lead:not(:disabled):hover {text-decoration:none}
+  body.library-mode #accession-drawer .card-kicker {margin:22px 0 8px;font:500 13px/1.4 var(--mono);color:var(--quiet)}
+  body.library-mode #accession-drawer h2.card-title {margin:0;font:700 clamp(32px,9vw,46px)/1.02 var(--sans);letter-spacing:-.05em;color:var(--ink);text-transform:none;overflow-wrap:anywhere;text-wrap:balance}
+  body.library-mode #accession-drawer .card-credit {margin:10px 0 0;font:500 18px/1.35 var(--sans);color:var(--ink)}
+  body.library-mode #accession-drawer #proposal {border:0;padding:0}
+  body.library-mode #accession-drawer #proposal-fields {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:20px 0 8px;font:400 15px/1.45 var(--sans)}
+  body.library-mode #accession-drawer #proposal-fields:empty {margin:10px 0 0}
+  body.library-mode #accession-drawer #proposal-fields dt {font:inherit;color:var(--quiet);text-transform:none;letter-spacing:0;padding:0;border:0}
+  body.library-mode #accession-drawer #proposal-fields dd {color:var(--ink);overflow-wrap:anywhere;padding:0;border:0}
+  body.library-mode #accession-drawer #match-panel h3 {margin:20px 0 4px;font:600 16px/1.3 var(--sans);color:var(--ink);text-transform:none;letter-spacing:-.01em}
+  body.library-mode #accession-drawer #matches button {display:block;width:100%;text-align:start;border-bottom:1px solid var(--rule);padding:11px 0}
+  body.library-mode #accession-drawer #matches button[aria-pressed=true] {color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+  body.library-mode #accession-drawer :is(#proposal,#finding)>.commands {flex-wrap:wrap;gap:0 24px;margin:8px 0}
+  body.library-mode #accession-drawer #finding-isbn {font:700 clamp(24px,7vw,34px)/1.1 var(--sans);letter-spacing:-.04em}
+  body.library-mode #accession-drawer :is(#lookup-status,#save-status,#form-error,#recovery-warning,#isbn-status):not(:empty) {font:500 15px/1.45 var(--sans);color:var(--ink);margin:12px 0;padding:0 0 0 12px;border-inline-start:2px solid var(--accent)}
+  body.library-mode #accession-drawer #pile-section {margin-top:26px}
+  body.library-mode #accession-drawer #pile-status {font:400 14px/1.4 var(--sans);color:var(--quiet);padding:0}
+  body.library-mode #accession-drawer #match-panel {border:0;padding:0;margin:0}
+  body.library-mode #accession-drawer #matches {gap:0}
+  body.library-mode #accession-drawer #proposal #discard {margin-inline-start:auto;color:var(--quiet)}
+  body.library-mode #accession-drawer #added-jacket {width:min(190px,44vw);margin:6px 0 20px}
+  /* A long form keeps its Done in reach. A live camera has the sheet to itself. */
+  body.library-mode #accession-drawer[data-step=edit] .prompt {position:sticky;top:0;z-index:1;background:var(--paper)}
+  #accession-drawer:has(#scan-video:not([hidden])) :is(.intake-guide,#more-ways,#pile-section,#register-section) {display:none!important}
+  body.library-mode #accession-drawer[data-step]:has(#scan-video:not([hidden])) #scan-camera.lead.lead::after {content:'×'}
+  body.library-mode #accession-drawer #scan-message:not(:empty) {font:400 15px/1.45 var(--sans);color:var(--ink);margin:12px 0}
+  body.library-mode #shelf-picker #shelf-picker-context {margin:18px 0 8px;font:650 22px/1.2 var(--sans);letter-spacing:-.03em;color:var(--ink);text-transform:none}
+  body.library-mode #shelf-picker .curated-picker-list {margin:0}
+  body.library-mode dialog#shelf-picker .curated-picker-list button {display:block;width:100%;text-align:start;border-bottom:1px solid var(--rule);padding:12px 0;font-size:17px}
+  body.library-mode dialog#shelf-picker #shelf-picker-new {font:650 20px/1.2 var(--sans)}
+  body.library-mode dialog#shelf-picker .commands {justify-content:space-between}
+  /* On a phone the leading action waits under the thumb, in the same place for Add and for Next. */
+  @media(max-width:720px){
+    body.library-mode #accession-drawer[open]:is([data-step=book],[data-step=done]) {display:flex;flex-direction:column}
+    body.library-mode #accession-drawer[open] :is(#proposal,#added):not([hidden]) {flex:1 0 auto;display:flex;flex-direction:column}
+    body.library-mode #accession-drawer #proposal #confirm {margin-top:auto;border-top:1px solid var(--field-rule)}
+    body.library-mode #accession-drawer #proposal:has(#confirm[hidden]) .commands {margin-top:auto}
+    body.library-mode #accession-drawer #added #added-next {margin-top:auto;border-top:1px solid var(--field-rule)}
   }
 </style>
 </head>
@@ -1455,10 +1500,10 @@
 </footer>
 
 <dialog id="shelf-picker" aria-labelledby="shelf-picker-title">
-  <div class="accession-header"><div><h2 id="shelf-picker-title">Add to a curated shelf</h2></div><button type="button" id="shelf-picker-close">Close ×</button></div>
+  <div class="accession-header"><div><h2 id="shelf-picker-title">Add to a shelf</h2></div><button type="button" id="shelf-picker-close">Close ×</button></div>
   <p id="shelf-picker-context" class="caption"></p>
   <div id="shelf-picker-list" class="curated-picker-list"></div>
-  <div class="commands"><button type="button" id="shelf-picker-new">New shelf…</button><button type="button" id="shelf-picker-reconcile" hidden>Recheck receipts</button><button type="button" id="shelf-picker-retry" hidden>Retry original request</button><button type="button" id="shelf-picker-cancel">Cancel</button></div>
+  <div class="commands"><button type="button" id="shelf-picker-new">New shelf →</button><button type="button" id="shelf-picker-reconcile" hidden>Recheck receipts</button><button type="button" id="shelf-picker-retry" hidden>Retry original request</button><button type="button" id="shelf-picker-cancel">Cancel</button></div>
 </dialog>
 <dialog id="shelf-editor" aria-labelledby="shelf-editor-title">
   <form id="shelf-form">
@@ -1575,46 +1620,30 @@
   </details>
 </dialog>
 <datalist id="genre-options"></datalist>
-<dialog id="accession-drawer" aria-labelledby="accession-drawer-title">
+<dialog id="accession-drawer" data-step="start" aria-labelledby="accession-drawer-title">
   <div class="accession-header"><div><h2 id="accession-drawer-title">Add a book</h2></div><button type="button" id="accession-close">Close ×</button></div>
 
 <section aria-labelledby="intake-title">
-  <div class="line" id="intake-summary"><h2 id="intake-title" class="sr-only">Intake</h2><p id="pile-status" aria-live="polite">0 books in pile</p></div>
-  <p class="intake-guide">Type a title or scan an ISBN. Review your pile before saving it to Library.</p>
+  <h2 id="intake-title" class="sr-only">Intake</h2>
   <form id="accession-form">
+    <div data-at="start">
+      <button type="button" id="scan-camera" class="lead">Scan barcode</button>
+      <p id="scan-message" role="status"></p>
+      <video id="scan-video" muted playsinline hidden></video>
+    </div>
+    <p id="lookup-status" role="status" data-at="edit"></p>
     <div class="prompt">
       <label for="title" aria-label="Book title">›</label>
-      <input id="title" name="title" aria-label="Title or ISBN" placeholder="Title or ISBN" autocomplete="off">
-      <button type="submit" id="review">Add to pile →</button>
+      <input id="title" name="title" aria-label="Title or ISBN" placeholder="Or type a title or ISBN" autocomplete="off">
+      <button type="submit" id="review">Next →</button>
     </div>
-    <div id="edition-prompt" hidden>
-      <p id="isbn-status" role="status"></p>
-      <div id="edition-actions">
-        <button type="button" id="lookup" aria-describedby="lookup-notice" disabled>Find edition</button>
-        <span id="lookup-notice">Sends this ISBN to Open Library.</span>
-      </div>
-      <p id="lookup-status" role="status"></p>
-      <button type="button" id="lookup-apply" hidden>Fill empty fields</button>
-      <button type="button" id="next-draft" hidden>Keep in pile · next book</button>
-    </div>
-    <div class="scan-tools">
-      <button type="button" id="scan-camera">Scan barcode</button>
-      <button type="button" id="scan-more" aria-expanded="false" aria-controls="scan-batch">Phone / list +</button>
-      <button type="button" id="scan-photos">Barcode photos</button>
-      <button type="button" id="archive-open">Import / export</button>
-    </div>
-    <input id="scan-files" type="file" accept="image/*" multiple hidden>
-    <p id="scan-message" role="status"></p>
-    <video id="scan-video" muted playsinline hidden></video>
-    <div id="scan-batch" hidden>
-      <p>Paste one ISBN per line. Repeated numbers count as separate copies.</p>
-      <textarea id="scan-list" spellcheck="false" autocomplete="off" rows="4" aria-label="ISBN list" placeholder="One ISBN per line · repeats count as copies"></textarea>
-      <div class="scan-tools"><button type="button" id="scan-add">Queue list</button><button type="button" id="scan-phone">Download reader ↓</button></div>
-      <p id="scan-count" role="status"></p>
-    </div>
+    <p id="form-error" role="alert"></p>
+    <p class="intake-guide" data-at="start">Libirl looks the ISBN up at Open Library. Nothing is saved until you add the book.</p>
     <input type="hidden" name="source">
-    <details id="details">
+    <details id="details" data-at="edit">
       <summary>Book details &amp; shelf</summary>
+      <p id="isbn-status" role="status"></p>
+      <button type="button" id="lookup" hidden>Look up this ISBN again</button>
       <button type="button" id="reuse-series" hidden></button>
       <div class="detail-grid">
         <label class="field">Author or credit<input name="credit" autocomplete="off"></label>
@@ -1629,35 +1658,63 @@
         <label class="field wide">Private shelf location<input name="location" autocomplete="off" placeholder="Room · shelf · pile"></label>
       </div>
     </details>
-    <p id="form-error" role="alert"></p>
+    <details id="more-ways" data-at="start">
+      <summary>More ways to add</summary>
+      <div class="scan-tools">
+        <button type="button" id="scan-photos">Barcode photos</button>
+        <button type="button" id="scan-more" aria-expanded="false" aria-controls="scan-batch">Paste a list +</button>
+        <button type="button" id="archive-open">Import / export</button>
+      </div>
+      <input id="scan-files" type="file" accept="image/*" multiple hidden>
+      <div id="scan-batch" hidden>
+        <p>Paste one ISBN per line. Repeated numbers count as separate copies.</p>
+        <textarea id="scan-list" spellcheck="false" autocomplete="off" rows="4" aria-label="ISBN list" placeholder="One ISBN per line · repeats count as copies"></textarea>
+        <div class="scan-tools"><button type="button" id="scan-add">Add this list</button><button type="button" id="scan-phone">Download reader ↓</button></div>
+        <p id="scan-count" role="status"></p>
+      </div>
+    </details>
   </form>
 </section>
 
-<section id="pile-section" aria-labelledby="pile-title" hidden>
-  <div class="line"><h2 id="pile-title">In the pile</h2><button type="button" id="assist-open">Check pile</button></div>
-  <div class="prompt">
-    <label for="pile-location" aria-label="Pile shelf location">⌖</label>
-    <input id="pile-location" aria-label="Pile shelf location" placeholder="One shelf location for new and unlocated drafts" autocomplete="off">
-  </div>
-  <details><summary>Locate this pile</summary><div id="location-parts">
-    <input placeholder="Room" aria-label="Room"><input placeholder="Case" aria-label="Bookcase"><input placeholder="Shelf" aria-label="Shelf">
-    <button type="button" id="set-place">Use location</button></div></details>
-  <ol id="pile" aria-label="Books waiting for accession"></ol>
-  <div class="commands">
-    <button type="button" id="review-next">Review next · Ctrl ↵</button>
-
-  </div>
+<section id="finding" data-at="find" aria-live="polite">
+  <p class="card-kicker">Looking it up…</p>
+  <p id="finding-isbn"></p>
+  <div class="commands"><button type="button" id="finding-stop">Type the details instead</button></div>
 </section>
 
-<section id="proposal" hidden aria-labelledby="proposal-title">
-  <h2 id="proposal-title">Review book</h2>
-  <p id="proposal-context"></p>
+<section id="pile-section" data-at="start" aria-labelledby="pile-title" hidden>
+  <div class="line"><h2 id="pile-title">Waiting to be added</h2><p id="pile-status" aria-live="polite"></p></div>
+  <button type="button" id="review-next" class="lead">Continue</button>
+  <ol id="pile" aria-label="Books waiting to be added"></ol>
+  <details><summary>Fill in several at once</summary>
+    <label class="field" for="pile-location">Shelf location for all of these</label>
+    <input id="pile-location" placeholder="Room · case · shelf" autocomplete="off">
+    <div id="location-parts">
+    <input placeholder="Room" aria-label="Room"><input placeholder="Case" aria-label="Bookcase"><input placeholder="Shelf" aria-label="Shelf">
+    <button type="button" id="set-place">Use location</button></div>
+    <button type="button" id="assist-open">Suggest missing details</button></details>
+</section>
+
+<section id="proposal" data-at="book" hidden aria-labelledby="proposal-title">
+  <p id="proposal-context" class="card-kicker"></p>
+  <h2 id="proposal-title" class="card-title"></h2>
+  <p id="proposal-credit" class="card-credit"></p>
   <dl id="proposal-fields"></dl>
   <div id="match-panel" hidden>
-    <h3>Possible existing records</h3>
-    <p class="caption">Suggestions only. Nothing is merged until you choose and save.</p>
+    <h3>You already have a book like this</h3>
     <div id="matches"></div>
   </div>
+  <p id="recovery-warning" role="alert" hidden></p>
+  <p id="save-status" role="status"></p>
+  <button type="button" id="confirm" class="lead">Add to library</button>
+  <div class="commands">
+    <button type="button" id="edit">Edit details</button>
+    <button type="button" id="defer">Save for later</button>
+    <button type="button" id="discard">Discard</button>
+    <button type="button" id="reconcile" hidden>Recheck receipts · no resend</button>
+    <button type="button" id="abandon" hidden>Abandon local request</button>
+  </div>
+  <details id="save-as"><summary>Save it another way</summary>
   <label class="field" for="resolution">Add as
     <select id="resolution">
       <option value="">Choose how to save</option>
@@ -1667,23 +1724,25 @@
       <option value="copy">Another copy of this edition</option>
     </select>
   </label>
-  <label class="field" for="copy-target" id="copy-target-label" hidden>Add this work or edition to an existing physical copy
+  <label class="field" for="copy-target" id="copy-target-label" hidden>Bound in the same physical book as
     <select id="copy-target">
-      <option value="">Create a new physical copy</option>
+      <option value="">Nothing else. It is its own book</option>
     </select>
   </label>
-  <p id="recovery-warning" role="alert" hidden></p>
-  <p id="save-status" role="status"></p>
-  <div class="commands">
-    <button type="button" id="confirm">Add to library ↵</button>
-    <button type="button" id="defer">Set aside</button>
-    <button type="button" id="edit">Edit · Esc</button>
-    <button type="button" id="reconcile" hidden>Recheck receipts · no resend</button>
-    <button type="button" id="abandon" hidden>Abandon local request</button>
-  </div>
+  </details>
 </section>
 
-<details id="register-section" aria-labelledby="register-title">
+<section id="added" data-at="done" aria-labelledby="added-title">
+  <p class="card-kicker" role="status">In your library</p>
+  <div id="added-jacket" aria-hidden="true"></div>
+  <h2 id="added-title" class="card-title"></h2>
+  <p id="added-credit" class="card-credit"></p>
+  <button type="button" id="added-next" class="lead">Scan next book</button>
+  <button type="button" id="added-shelf" class="lead quiet">Add to a shelf</button>
+  <button type="button" id="added-open" class="lead quiet">See the book</button>
+</section>
+
+<details id="register-section" data-at="start" aria-labelledby="register-title">
   <summary>Check saved copies</summary>
   <div class="line"><h2 id="register-title">Private register</h2>
   <p id="register-status" aria-live="polite">Connecting…</p></div>
@@ -3008,6 +3067,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
   const confirmButton = document.querySelector('#confirm')
   const deferButton = document.querySelector('#defer')
   const editButton = document.querySelector('#edit')
+  const discardButton = document.querySelector('#discard')
   const reconcileButton = document.querySelector('#reconcile')
   const abandonButton = document.querySelector('#abandon')
   const resolution = document.querySelector('#resolution')
@@ -3028,6 +3088,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
   const pileLocationInput = document.querySelector('#pile-location')
   const pileStatus = document.querySelector('#pile-status')
   const reviewNextButton = document.querySelector('#review-next')
+  const drawer = document.querySelector('#accession-drawer')
   let channel = `/~/channel/${Date.now()}-${Math.random().toString(16).slice(2)}`
   let id = 0, ship = null, subscriptionId = null, shelfSubscriptionId = null, previewSubscriptionId = null, audienceSubscriptionId = null, events = null
   let pending = readStorage('libirl-accession-pending-v2', null)
@@ -3036,6 +3097,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
   if (typeof pileLocation !== 'string') pileLocation = ''
   pileLocationInput.value = pileLocation
   let proposed = null, editingRequest = null, needsReview = false
+  let lookingUp = null, added = null // one book at a time: being looked up, or just saved
   let rows = [], rowElements = [], selected = -1, lastSeries = null
   let pileFocus = 0, abandonArmed = false
 
@@ -3081,12 +3143,18 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
       })
     return { id: sentId, promise }
   }
+  // One step at a time. The state decides which; nothing else shows or hides a step.
+  function showStep() {
+    drawer.dataset.step = pending || proposed ? 'book' : lookingUp ? 'find' : editingRequest ? 'edit' : added ? 'done' : 'start'
+    if (drawer.dataset.step !== 'done') document.getElementById('added-jacket').replaceChildren()
+  }
+  function closeProposal() { proposed = null; proposal.hidden = true; showStep() }
   const act = json => send({ action: 'poke', mark: app + '-action', json })
   const setFormDisabled = disabled => {
     for (const element of form.elements) {
       if (element.tagName === 'INPUT' || element.tagName === 'BUTTON' || element.tagName === 'SELECT') element.disabled = disabled
     }
-    lookupButton.disabled = disabled || isbnState(form.elements.isbn.value) !== 'valid'
+    lookupButton.disabled = disabled
     if(disabled)stopReader()
     list.disabled=disabled
     reuseSeries.disabled = disabled
@@ -3120,28 +3188,27 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
   function resetForm() {
     cancelLookup()
     const buffer=list.value;form.reset();list.value=buffer
-    if(!buffer){showBatch(false);document.querySelector('#details').open=false}
+    if(!buffer)showBatch(false)
     editingRequest = null
-    titleInput.placeholder='Title or ISBN'
-    document.getElementById('review').textContent='Add to pile ↵'
+    titleInput.placeholder='Or type a title or ISBN'
+    document.getElementById('review').textContent='Next →'
     let source = form.elements.source
     if (source) source.value = ''
     updateIsbnStatus()
+    showStep()
   }
-  function updateIsbnStatus(raw = form.elements.isbn.value, intake = true) {
-    const state = isbnState(raw)
-    document.getElementById('edition-prompt').hidden = !intake || state === 'unknown'
-    document.getElementById('edition-actions').hidden = state !== 'valid'
-    document.getElementById('next-draft').hidden = !editingRequest || Boolean(pending)
+  function updateIsbnStatus() {
+    const state = isbnState(form.elements.isbn.value)
     isbnStatus.className = state
-    const copies = state === 'valid' ? new Set(rows.filter(r => isbnKey(r['isbn-raw']) === isbnKey(raw)).map(r => r['copy-id'])).size : 0
-    isbnStatus.textContent = state === 'valid' ? `ISBN ${raw}${copies ? ' · Already in your library' : ''}` :
-      'Check the ISBN in Book details or clear it to continue.'
-    lookupButton.disabled = !intake || state !== 'valid' || Boolean(pending)
+    isbnStatus.textContent = state === 'invalid' ? 'One digit of this ISBN is wrong. Correct it, or clear it to continue.' : ''
+    lookupButton.hidden = state !== 'valid'
   }
 
   function draftForChoice(review, choice = review.choice) {
     const row = choice === 'copy' ? review.candidate?.row : null
+    const work = choice === 'edition' ? review.candidate?.row : null
+    // The ship files an edition under the work's own title; do not refuse a capital letter.
+    if (work && textKey(work.title) === textKey(review.draft.title)) return {...review.draft, title:work.title}
     if (!row) return review.draft
     return {
       ...review.draft,
@@ -3158,30 +3225,30 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     }
   }
   function drawProposal(review) {
+    showStep()
     const correcting=review.choice==='correct'
-    resolution.parentElement.hidden=correcting
-    for(const control of [confirmButton,deferButton,editButton])control.hidden=correcting
-    document.getElementById('proposal-title').textContent=correcting?'Record correction':'Review book'
+    const uncertain=pending?.status==='uncertain'
+    document.getElementById('save-as').hidden=correcting||Boolean(pending)
+    for(const control of [deferButton,editButton,discardButton])control.hidden=correcting||Boolean(pending)
+    confirmButton.hidden=correcting||uncertain||(review.matches.length>0&&!review.choice)
     resolution.disabled = Boolean(pending)
     const draft = draftForChoice(review)
     const state = isbnState(draft.isbn)
-    updateIsbnStatus(draft.isbn, false)
-    const choiceLabel = { 'new-work': 'New title', edition: 'New edition of existing work',
-      correct: 'Correct existing record', copy: 'Another copy of existing edition', skip: 'Skip this book' }[review.choice] || 'Choose how to save'
+    document.getElementById('proposal-title').textContent=draft.title||`ISBN ${draft.isbn}`
+    document.getElementById('proposal-credit').textContent=draft.credit||''
+    // Only what is known. Missing details can wait for the shelf.
     const fields = [
-      ['Title', draft.title || 'unknown'], ['Credit', draft.credit], ['Translator', draft.translator],
-      ['Publisher', draft.publisher], ['Year', draft.year], ['Edition', draft.edition],
-      ['ISBN raw', draft.isbn || 'unknown'], ['ISBN state', state === 'unknown' ? 'unknown' : state === 'valid' ? `valid · ${normalizeIsbn(draft.isbn)}` : 'invalid · raw kept'],
-      ['Series', draft.series], ['Printed volume', draft.volume], ['Genre', draft.genre], ['Shelf location', draft.location],
-      ['Source', draft.source], ['Resolution', choiceLabel]
+      ['Published', [draft.publisher, draft.year].filter(Boolean).join(', ')], ['Edition', draft.edition], ['Translator', draft.translator],
+      ['Series', [draft.series, draft.volume].filter(Boolean).join(' · ')], ['ISBN', draft.isbn && (state === 'invalid' ? `${draft.isbn} · check this number` : draft.isbn)],
+      ['Genre', draft.genre], ['Location', draft.location]
     ]
     if (review.choice === 'copy') {
-      const replaced = Object.keys(review.draft).filter(k => review.draft[k] && review.draft[k] !== draft[k])
-      if (replaced.length) fields.push(['Not saved', `Using existing edition instead of entered ${replaced.join(', ')}`])
+      const replaced = Object.keys(review.draft).filter(k => review.draft[k] && review.draft[k] !== draft[k] && !['request','source','isbn'].includes(k))
+      if (replaced.length) fields.push(['Not used', `Your ${replaced.join(', ')}. This copy keeps the details already in your library.`])
     }
     const copies = groupRegister(rows)
     const previousTarget = copyTarget.value
-    const targetOptions = [new Option('Create a new physical copy', '')]
+    const targetOptions = [new Option('Nothing else. It is its own book', '')]
     for (const copy of copies) {
       const titles = copy.rows.map(row => row.title).join(' · ')
       const location = copy.rows[0].location || 'location unknown'
@@ -3194,35 +3261,37 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     if (['new-work', 'edition'].includes(review.choice) && copyTarget.value) {
       const target = copies.find(copy => String(copy.copyId) === copyTarget.value)
       fields[fields.findIndex(([label]) => label === 'Genre')][1] = target?.rows[0].genre
-      fields[fields.findIndex(([label]) => label === 'Shelf location')][1] = target?.rows[0].location
-      fields.push(['Target physical copy', target ? `Copy #${target.copyId} · ${target.rows[0].location || 'location unknown'}` : 'unknown'])
+      fields[fields.findIndex(([label]) => label === 'Location')][1] = target?.rows[0].location
+      fields.push(['Bound with', target?.rows.map(row => row.title).join(' · ')])
     }
-    if (review.candidate && review.choice === 'edition') fields.push(['Existing work', `#${review.candidate.workId}`])
-    if (review.candidate && review.choice === 'copy') fields.push(['Existing edition', `#${review.candidate.editionId}`])
     const nodes = []
     for (const [label, value] of fields) {
+      if (!value) continue
       const term = document.createElement('dt'), description = document.createElement('dd')
       term.textContent = label
-      description.textContent = value === null || value === undefined || value === '' ? 'unknown — not inferred' : String(value)
+      description.textContent = String(value)
       nodes.push(term, description)
     }
     proposalFields.replaceChildren(...nodes)
-    const index = queue.findIndex(item => item.request === draft.request)
-    proposalContext.textContent = `Pile position ${index < 0 ? '—' : index + 1} of ${queue.length} · ${draft.location || 'shelf location unknown'}`
-    if(correcting)proposalContext.textContent='Editing in place · no new copy'
+    const waiting = queue.length > 1 ? ` · ${queue.length} waiting` : ''
+    proposalContext.textContent = correcting ? 'Saving your correction' : (review.exact ? 'Already in your library' :
+      draft.source?.startsWith('Open Library') ? 'Found at Open Library' : 'Ready to add') + waiting
     resolution.value = review.choice || ''
     resolution.querySelector('option[value=""]').hidden = !review.matches.length
     for (const option of resolution.options) {
       if (option.value === 'edition' || option.value === 'copy') option.disabled = review.matches.length === 0
     }
-    matchPanel.hidden = review.matches.length === 0
-    matchesNode.replaceChildren(...review.matches.map((match, matchIndex) => {
+    matchPanel.hidden = review.matches.length === 0 || Boolean(review.exact) || Boolean(pending)
+    const choices = review.matches.map((match, matchIndex) => {
+      const about = [match.row.credit, match.row.publisher, match.row.year].filter(Boolean).join(' · ')
+      return [match.kind === 'copy' ? `Another copy of the same edition${about ? ` · ${about}` : ''}` : `A different edition of ${match.row.title}`,
+        () => chooseCandidate(matchIndex), review.candidate === match]
+    })
+    choices.push(['A separate book with the same title', () => { copyTarget.value = ''; review.candidate = null; review.choice = 'new-work'; drawProposal(review) }, review.choice === 'new-work'])
+    matchesNode.replaceChildren(...choices.map(([label, action, chosen]) => {
       const button = document.createElement('button')
-      button.type = 'button'
-      button.textContent = match.kind === 'copy' ?
-        `Another copy · copy #${match.copyId} · edition #${match.editionId} · ${[match.row.title, match.row.credit, match.row.edition, match.row.year, match.row.volume].filter(Boolean).join(' · ')}` :
-        `New edition · work #${match.workId} · ${match.row.title} · ${match.row.credit || 'credit unknown'}`
-      button.onclick = () => chooseCandidate(matchIndex)
+      button.type = 'button'; button.textContent = label; button.onclick = action
+      button.setAttribute('aria-pressed', String(chosen))
       return button
     }))
     const invalid = state === 'invalid' && !['skip', 'copy'].includes(review.choice)
@@ -3230,6 +3299,8 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     const needsReference = (review.choice === 'edition' || review.choice === 'copy') && !review.candidate
     const missingTitle = (review.choice === 'new-work' || review.choice === 'edition') && !draft.title
     const titleMismatch = review.choice === 'edition' && review.candidate?.row?.title && draft.title !== review.candidate.row.title
+    if (saveStatus.textContent.startsWith('Your library calls')) saveStatus.textContent = ''
+    if (titleMismatch && !pending) saveStatus.textContent = `Your library calls this “${review.candidate.row.title}”. Edit the title to match, or add it as a separate book.`
     confirmButton.disabled = Boolean(pending) || !ship || invalid || needsChoice || needsReference || missingTitle || titleMismatch
     deferButton.disabled = Boolean(pending)
     editButton.disabled = Boolean(pending)
@@ -3237,10 +3308,11 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     abandonButton.hidden = !pending || pending.status !== 'uncertain'
     recoveryWarning.hidden = !pending || pending.status !== 'uncertain'
     if (pending?.status === 'uncertain') {
-      recoveryWarning.textContent = 'The first request may have reached the ship. No automatic resend; inspect the register or recheck receipts.'
+      recoveryWarning.textContent = 'Your ship may already have saved this book. Nothing is sent twice: recheck before trying again.'
       saveStatus.textContent = pending.error || 'Request uncertain; draft kept.'
     }
-    confirmButton.textContent = needsChoice ? 'Choose how to save first' : review.choice === 'skip' ? 'Confirm skip ↵' : correcting ? 'Save changes ↵' : 'Add to library ↵'
+    confirmButton.textContent = pending ? 'Saving…' : !ship ? 'Waiting for your ship…' :
+      review.choice === 'copy' ? 'Add another copy' : review.choice === 'edition' ? 'Add this edition' : 'Add to library'
   }
   function chooseCandidate(index) {
     if (!proposed || pending) return
@@ -3267,43 +3339,52 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     copyTarget.value = ''
     const matches = suggestMatches(item.draft, rows)
     cancelLookup()
-    proposed = { draft: item.draft, matches, choice: (matches.length ? '' : 'new-work'), candidate: null }
+    // The same ISBN is the same edition. The button then says what it does: add another copy.
+    const same = validIsbn(item.draft.isbn) ? matches.filter(m => m.kind === 'copy' && isbnKey(m.row['isbn-raw']) === isbnKey(item.draft.isbn)) : []
+    const exact = same.length === 1 ? same[0] : null
+    added = null; editingRequest = null
+    proposed = { draft: item.draft, matches, exact, choice: exact ? 'copy' : matches.length ? '' : 'new-work', candidate: exact }
     needsReview = false
     proposal.hidden = false
-    saveStatus.textContent = 'Not yet sent to the ship.'
+    saveStatus.textContent = ''
+    document.getElementById('save-as').open = false
     formError.textContent = ''
     recoveryWarning.hidden = true
     reconcileButton.hidden = true
     abandonButton.hidden = true
     drawProposal(proposed)
-    if (confirmButton.disabled && !matches.length) editButton.focus()
-    else if (matches.length) resolution.focus()
-    else confirmButton.focus()
+    drawer.scrollTop = 0
+    const next = !confirmButton.disabled ? confirmButton : matches.length && !exact ? matchesNode.firstElementChild : editButton
+    next.focus({preventScroll:true})
   }
   function reviewNext() {
-    if (editingRequest && titleInput.value.trim()) {
-      const target = editingRequest
-      queueDraft()
-      if (!editingRequest) reviewItem(target)
-      return
-    }
-    const item = queue.find(entry => !entry.deferred)
-    if (!item) {
-      pileStatus.textContent = queue.length ? 'All books are set aside. Select one to review it.' : 'The pile is empty.'
-      return
-    }
-    if(!item.draft.title && !suggestMatches(item.draft,rows).length){editQueueItem(item.request);return}
-    reviewItem(item.request)
+    if (editingRequest || titleInput.value.trim()) { queueDraft(); return }
+    if (proposed) { confirmButton.click(); return }
+    // Books saved for later come last, never out of reach.
+    const item = queue.find(entry => !entry.deferred) || queue[0]
+    if (item) openBook(item.request)
   }
-  function queueDraft(next = false) {
+  // A known book goes to its card, a bare ISBN to Open Library, anything else to the form.
+  function openBook(request) {
     if (pending) return
+    const draft = queue.find(item => item.request === request)?.draft
+    if (!draft) return
+    if (isbnState(draft.isbn) !== 'invalid' && (draft.title || suggestMatches(draft, rows).length)) reviewItem(request)
+    else if (!draft.title && validIsbn(draft.isbn)) findBook(request)
+    else editQueueItem(request)
+  }
+  // Form to pile. Returns the request, or null when the form still needs something.
+  function keepDraft() {
+    if (pending) return null
     stopReader()
     const raw=titleInput.value.trim().replace(/^ISBN(?:-1[03])?\s*:?\s*/i,'')
-    if(validIsbn(raw) || /^(?:978|979)\d{10}$/.test(normalizeIsbn(raw))){
-      if(!acceptNumber(raw)){formError.textContent='This draft already has an ISBN. Use Phone / list for multiple books.';return}
-      titleInput.value='';if(!validIsbn(raw))return
+    if(/^(?:978|979)\d{10}$/.test(normalizeIsbn(raw)) && !validIsbn(raw)){
+      formError.textContent='One digit of that ISBN is wrong. Check it against the book.';titleInput.focus();return null
     }
-    proposed = null; proposal.hidden = true
+    if(validIsbn(raw)){
+      if(!acceptNumber(raw)){formError.textContent='This book already has an ISBN. Use “Paste a list” for several books.';return null}
+      titleInput.value=''
+    }
     const draft = readDraft()
     const sharedLocation = pileLocationInput.value.trim()
     const inherited = !draft.location
@@ -3311,32 +3392,32 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     pileLocation = sharedLocation
     savePileLocation()
     if (!draft.title && !draft.isbn) {
-      formError.textContent = 'Enter a title or ISBN. Add a title before saving a new work.'
+      formError.textContent = 'Type a title or an ISBN.'
       titleInput.focus()
-      return
+      return null
     }
     const existing = editingRequest ? queue.find(item => item.request === editingRequest) : null
     draft.request = existing?.request || draft.request
     if (existing) Object.assign(existing, { draft, inherited, deferred: false, status: 'queued', payload: null })
     else queue.push({ request: draft.request, draft, inherited, deferred: false, status: 'queued', payload: null })
+    added = null; closeProposal()
     saveQueue()
     renderPile()
     resetForm()
     formError.textContent = ''
-    pileStatus.textContent = `${queue.length} ${queue.length === 1 ? 'book' : 'books'} in pile · not yet sent`
-    if (!next && !draft.title && validIsbn(draft.isbn)) {
-      editQueueItem(draft.request)
-      lookupButton.focus()
-    } else titleInput.focus()
+    return draft.request
+  }
+  function queueDraft() {
+    const request = keepDraft()
+    if (request) openBook(request)
   }
   function updateDraftBadge() {
     const badge = document.querySelector('#drafts')
     badge.hidden = !pending && !queue.length
-    badge.textContent = pending ? (pending.status === 'uncertain' ? 'Check receipt' : 'Saving…') : `${queue.length} in pile`
+    badge.textContent = pending ? (pending.status === 'uncertain' ? 'Check receipt' : 'Saving…') : `${queue.length} waiting`
   }
   function renderPile() {
     updateDraftBadge()
-    document.querySelector('#intake-summary').hidden = !queue.length && !pending
     document.querySelector('#pile-section').hidden = queue.length === 0 && !pending
     pile.replaceChildren(...queue.map((item, index) => {
       const draft = item.draft, state = isbnState(draft.isbn)
@@ -3345,9 +3426,9 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
       li.tabIndex = 0; li.dataset.request = item.request
       li.setAttribute('aria-label', `Pile position ${index + 1}: ${draft.title || 'untitled'}`)
       const number = document.createElement('span'); number.className = 'pile-number'; number.textContent = String(index + 1).padStart(2, '0')
-      const title = document.createElement('span'); title.className = 'pile-title'; title.textContent = draft.title || `ISBN ${draft.isbn} · needs title`
+      const title = document.createElement('span'); title.className = 'pile-title'; title.textContent = draft.title || `ISBN ${draft.isbn}`
       const meta = document.createElement('span'); meta.className = 'meta'
-      meta.textContent = [draft.credit,draft.location,state==='invalid'?'Check ISBN':null,item.deferred?'Set aside':item.status==='sending'?'Sending':null].filter(Boolean).join(' · ')
+      meta.textContent = [draft.credit,draft.location,state==='invalid'?'Check ISBN':null,item.deferred?'Saved for later':item.status==='sending'?'Sending':null].filter(Boolean).join(' · ')
       meta.hidden=!meta.textContent
       const actions = document.createElement('div'); actions.className = 'commands pile-actions'
       const makeButton = (label, action) => {
@@ -3356,8 +3437,8 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
         return button
       }
       actions.append(makeButton('↑', () => moveDraft(item.request, -1)), makeButton('↓', () => moveDraft(item.request, 1)),
-        makeButton('Edit', () => editQueueItem(item.request)), makeButton('Set aside', () => deferQueueItem(item.request)),
-        makeButton('Remove from pile', () => removeDraft(item.request)))
+        makeButton('Edit', () => editQueueItem(item.request)), makeButton('Save for later', () => deferQueueItem(item.request)),
+        makeButton('Discard', () => removeDraft(item.request)))
       const menu=document.createElement('div');menu.className='pile-menu';menu.hidden=true
       const toggle=makeButton('More',()=>{
         menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))
@@ -3370,7 +3451,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
       menu.append(buttons[0],buttons[1],buttons[3],buttons[4])
       actions.append(toggle)
       li.append(number,title,meta,actions,menu)
-      li.onclick = () => draft.title||suggestMatches(draft,rows).length?reviewItem(item.request):editQueueItem(item.request)
+      li.onclick = () => openBook(item.request)
       li.onkeydown = event => {
         if (event.target !== li || event.ctrlKey || event.metaKey) return
         if (event.key === 'Enter') { event.preventDefault(); li.click() }
@@ -3381,7 +3462,8 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
       }
       return li
     }))
-    pileStatus.textContent = `${queue.length} ${queue.length === 1 ? 'book' : 'books'} in pile${pending ? ' · receipt pending' : ' · local only'}`
+    pileStatus.textContent = queue.length ? `${queue.length} ${queue.length === 1 ? 'book' : 'books'} · only on this device until added` : ''
+    reviewNextButton.textContent = queue.length === 1 ? 'Continue with this book' : `Go through ${queue.length} books`
     reviewNextButton.disabled = queue.length === 0 || Boolean(pending)
   }
   function moveDraft(request, direction) {
@@ -3395,24 +3477,24 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     if (!item) return
     stopReader()
     editingRequest = request
-    titleInput.placeholder='Enter title manually'
-    document.getElementById('review').textContent='Update draft ↵'
+    titleInput.placeholder='Title, as printed'
+    document.getElementById('review').textContent='Done →'
     fillForm(item.inherited ? {...item.draft, location:null} : item.draft)
-    proposed = null; proposal.hidden = true
+    added = null; closeProposal()
     document.querySelector('#details').open = Boolean(item.draft.title) || !validIsbn(item.draft.isbn)
-    titleInput.focus()
+    formError.textContent = ''; drawer.scrollTop = 0
+    if (!phoneLayout.matches || !item.draft.title) titleInput.focus()
   }
   function removeDraft(request) {
     const index = queue.findIndex(item => item.request === request)
     if (pending || index < 0 || queue[index].payload || queue[index].status === 'sending') return
     const {title, isbn} = queue[index].draft
-    if (!window.confirm(`Remove “${title || isbn}” from this pile? Your library won't change.`)) return
+    if (!window.confirm(`Discard “${title || isbn}”? Your library won't change.`)) return
     queue.splice(index, 1)
     if (editingRequest === request) resetForm()
-    if (proposed?.draft.request === request) { proposed = null; proposal.hidden = true }
+    if (proposed?.draft.request === request) { closeProposal() }
     saveQueue(); renderPile()
-    pileStatus.textContent = 'Draft removed. Library unchanged.'
-    titleInput.focus()
+    if (!phoneLayout.matches) titleInput.focus()
   }
   function deferQueueItem(request) {
     if (pending) return
@@ -3422,8 +3504,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     item.deferred = true
     queue.push(item)
     saveQueue(); renderPile()
-    if (proposed?.draft.request === request) { proposed = null; proposal.hidden = true }
-    pileStatus.textContent = 'Set aside in this pile. Select the book to review it.'
+    if (proposed?.draft.request === request) { closeProposal() }
   }
   function editDraft() {
     if (pending || !proposed) return
@@ -3435,20 +3516,20 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     pending.status = 'uncertain'; pending.error = String(error?.message || error || 'No ship receipt')
     savePending()
     if (proposed) drawProposal(proposed)
-    saveStatus.textContent = `Not confirmed: ${pending.error}. Draft kept; no automatic resend.`
+    saveStatus.textContent = `Not confirmed: ${pending.error}. The book is kept here.`
     registerStatus.textContent = 'Receipt uncertain; inspect the private register.'
   }
   function beginSave(choice) {
     if (!proposed || pending || !ship) return
-    if (!window.libirlReady) { saveStatus.textContent = 'Waiting for the register. Your draft is still here.'; return }
+    if (!window.libirlReady) { saveStatus.textContent = 'Your ship is not connected yet. The book is kept here.'; return }
     const review = proposed
     const state = isbnState(draftForChoice(review, choice).isbn)
     if (choice !== 'skip') {
-      if (state === 'invalid' && choice !== 'copy') { formError.textContent = 'Check the ISBN or clear it to continue.'; return }
-      if (!review.draft.title && (choice === 'new-work' || choice === 'edition')) { formError.textContent = 'A title is required for a new work or edition.'; return }
-      if (review.matches.length && !choice) { formError.textContent = 'Choose how to save before saving.'; return }
-      if ((choice === 'edition' || choice === 'copy') && !review.candidate) { formError.textContent = 'Choose an existing record suggestion first.'; return }
-      if (choice === 'edition' && review.candidate?.row?.title && review.draft.title !== review.candidate.row.title) { formError.textContent = 'The title does not match the suggested work; choose new work or correct the title.'; return }
+      if (state === 'invalid' && choice !== 'copy') { saveStatus.textContent = 'Check the ISBN or clear it to continue.'; return }
+      if (!review.draft.title && (choice === 'new-work' || choice === 'edition')) { saveStatus.textContent = 'A title is required for a new work or edition.'; return }
+      if (review.matches.length && !choice) { saveStatus.textContent = 'Choose how to save before saving.'; return }
+      if ((choice === 'edition' || choice === 'copy') && !review.candidate) { saveStatus.textContent = 'Choose an existing record suggestion first.'; return }
+      if (choice === 'edition' && review.candidate?.row?.title && draftForChoice(review, choice).title !== review.candidate.row.title) { saveStatus.textContent = 'The title does not match the suggested work; choose new work or correct the title.'; return }
     }
     review.choice = choice
     const payload = payloadForReview(review, choice)
@@ -3472,25 +3553,26 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     pending.timer = setTimeout(() => markUncertain(pending?.request, new Error('No ship receipt after 20 seconds')), 20000)
     savePending(); renderPile(); drawProposal(review)
     setFormDisabled(true)
-    saveStatus.textContent = 'Sent; waiting for a ship receipt, not merely an HTTP response…'
+    saveStatus.textContent = ''
     formError.textContent = ''
     request.promise.catch(error => markUncertain(payload.request, error))
   }
   function confirmPending(receipt) {
     if (!pending || pending.request !== receipt.request) return
-    const request = pending.request, copy = receipt.copy
+    const request = pending.request, copy = receipt.copy, {choice, draft} = pending.payload
     clearTimeout(pending.timer)
     queue = queue.filter(item => item.request !== request)
     pending = null
+    added = copy != null && choice !== 'correct' ? { copy, title: draft.title, credit: draft.credit } : null
     saveQueue(); savePending(); renderPile()
-    proposed = null; proposal.hidden = true
+    closeProposal()
     if (editingRequest === request) resetForm()
     setFormDisabled(false)
     saveStatus.textContent = ''
     recoveryWarning.hidden = true
     reconcileButton.hidden = true; abandonButton.hidden = true
     registerStatus.textContent = copy === null ? `Skip receipt ${request} confirmed.` : `Copy #${copy} receipt ${request} confirmed.`
-    if (typeof window.libirlAfterAccession === 'function') window.libirlAfterAccession(copy)
+    if (typeof window.libirlAfterAccession === 'function') window.libirlAfterAccession(copy, added)
     else titleInput.focus()
   }
   function reconcileReceipt(receipts) {
@@ -3500,7 +3582,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     if (kept.length !== queue.length) {
       queue = kept; saveQueue(); renderPile()
       if (received.has(editingRequest)) resetForm()
-      if (received.has(proposed?.draft.request)) { proposed = null; proposal.hidden = true }
+      if (received.has(proposed?.draft.request)) { closeProposal() }
     }
     if (!pending) return false
     const receipt = receipts.find(entry => entry.request === pending.request)
@@ -3527,14 +3609,13 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     if(pending)return false
     const isbn=form.elements.isbn
     if(isbn.value.trim() && isbnKey(isbn.value)!==isbnKey(raw))return false
-    if(!validIsbn(raw))document.querySelector('#details').open=true
     if(!isbn.value.trim()){
       isbn.value=raw;isbn.dispatchEvent(new Event('input',{bubbles:true}))
     }
     if(validIsbn(raw)){
       updateIsbnStatus()
       if(!phoneLayout.matches)titleInput.focus()
-    }else{isbn.focus();isbn.select()}
+    }
     return true
   }
   function pastedNumbers(e){
@@ -3543,7 +3624,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     if(!values.length)return
     const numbers=values.map(s=>s.trim().replace(/^ISBN(?:-1[03])?\s*:?\s*/i,''))
     if(numbers.length===1 && validIsbn(numbers[0])){
-      e.preventDefault();if(acceptNumber(numbers[0]))return
+      e.preventDefault();if(acceptNumber(numbers[0])){queueDraft();return}
     }else if(numbers.length>1 && numbers.some(validIsbn))e.preventDefault()
     else return
     appendNumbers(numbers)
@@ -3551,17 +3632,13 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
   titleInput.addEventListener('paste',pastedNumbers)
   const scanner=id=>document.getElementById('scan-'+id)
   const batch=scanner('batch'), list=scanner('list'), more=scanner('more')
-  document.getElementById('next-draft').onclick = () => {
-    if (!editingRequest || pending) return
-    queueDraft(true)
-  }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReader()})
   function appendNumbers(numbers){
     showBatch(true);list.value=[list.value.trim(),...numbers].filter(Boolean).join('\n');countList();list.focus()
   }
   function showBatch(open){
     if(!open){stopReader()}
-    batch.hidden=!open;more.setAttribute('aria-expanded',String(open));more.textContent=open?'Phone / list −':'Phone / list +'
+    batch.hidden=!open;more.setAttribute('aria-expanded',String(open));more.textContent=open?'Paste a list −':'Paste a list +'
   }
   more.onclick=()=>{showBatch(batch.hidden);if(!batch.hidden)list.focus()}
   function countList(){
@@ -3582,12 +3659,11 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
       queue.push({request,draft,inherited:true,deferred:false,status:'queued',payload:null})
     }
     list.value=bad.join('\n');saveQueue();renderPile();countList()
-    scanner('count').textContent=`${lines.length-bad.length} queued for review`+(bad.length?` · fix ${bad.length} above`:'')
-    pileStatus.textContent=`${queue.length} in pile · not yet sent`
+    scanner('count').textContent=`${lines.length-bad.length} added below`+(bad.length?` · fix ${bad.length} above`:'')
   }
   const stopReader=wireReader(form,codes=>{
-    if(codes.length===1 && !list.value.trim() && acceptNumber(codes[0]))return
-    appendNumbers(codes)
+    if(codes.length===1 && !list.value.trim() && acceptNumber(codes[0])){queueDraft();return}
+    document.getElementById('more-ways').open=true;appendNumbers(codes)
   })
   form.closest('dialog').addEventListener('close',stopReader)
   scanner('phone').onclick=()=>{
@@ -3600,7 +3676,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     <textarea id="out" spellcheck="false" autocomplete="off" autocorrect="off" rows="9" aria-label="Scanned ISBNs"></textarea><button id="copy">Copy list</button>
     <script>${code}
     const output=document.querySelector('#out');wireReader(document,codes=>{if(output.value && !output.value.endsWith('\\n'))output.value+='\\n';output.value+=codes.join('\\n')+'\\n'})
-    document.querySelector('#copy').onclick=async()=>{output.select();try{await navigator.clipboard.writeText(output.value);document.querySelector('#scan-message').textContent='Copied · paste into Libirl → Phone / list.'}catch{document.querySelector('#scan-message').textContent='Use Copy on the selected text.'}}
+    document.querySelector('#copy').onclick=async()=>{output.select();try{await navigator.clipboard.writeText(output.value);document.querySelector('#scan-message').textContent='Copied · paste into Libirl → Add → More ways to add → Paste a list.'}catch{document.querySelector('#scan-message').textContent='Use Copy on the selected text.'}}
     <\/script>`
     const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([file],{type:'text/html'}));link.download='libirl-pocket.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
   }
@@ -3610,52 +3686,51 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     if(place){pileLocationInput.value=place;pileLocationInput.dispatchEvent(new Event('input',{bubbles:true}))}
   }
   let lookupVersion = 0, lastLookup = -Infinity
-  const applyLookup=document.getElementById('lookup-apply')
-  function cancelLookup() {
-    lookupVersion++; lookupStatus.textContent=''; applyLookup.hidden=true;applyLookup.onclick=null
-  }
-  lookupButton.onclick = async () => {
-    if (!validIsbn(form.elements.isbn.value) || pending) return
-    cancelLookup()
-    if(performance.now()-lastLookup<1050){lookupStatus.textContent='Wait one second between lookups.';return}
-    lastLookup=performance.now()
-    const raw=form.elements.isbn.value, key='ISBN:'+normalizeIsbn(raw), token=lookupVersion
-    const current=()=>token===lookupVersion && !pending && form.elements.isbn.value===raw
-    lookupButton.disabled=true;lookupStatus.textContent=`Checking ${key}…`
+  function cancelLookup() { lookupVersion++; lookingUp = null; lookupStatus.textContent = '' }
+  // Sends the ISBN and nothing else. Fills empty fields only; what the reader typed stays.
+  async function findBook(request) {
+    const item = queue.find(entry => entry.request === request)
+    if (!item || pending || !validIsbn(item.draft.isbn)) return
+    added = null; closeProposal(); resetForm()
+    const token = lookupVersion, raw = item.draft.isbn, key = 'ISBN:' + normalizeIsbn(raw)
+    const current = () => token === lookupVersion && !pending && queue.includes(item)
+    lookingUp = request; showStep()
+    document.getElementById('finding-isbn').textContent = `ISBN ${raw}`
+    let problem = ''
     try {
+      const early = 1050 - (performance.now() - lastLookup)
+      if (early > 0) await new Promise(done => setTimeout(done, early))
+      if (!current()) return
+      lastLookup = performance.now()
       const response=await fetch(`https://openlibrary.org/api/books?bibkeys=${key}&format=json&jscmd=data`,{
         credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)
       })
       if(!response.ok)throw Error(`HTTP ${response.status}`)
       const data=(await response.json())[key]
-      if(!current())return
+      if (!current()) return
       const ids=[data?.identifiers?.isbn_10,data?.identifiers?.isbn_13].flat().filter(validIsbn)
-      if(!data?.title || !ids.some(id=>isbnKey(id)===isbnKey(raw)))throw Error('No matching edition verified')
-      const values={title:data.title,credit:data.authors?.map(a=>a.name).filter(Boolean).join('; '),
-        publisher:data.publishers?.[0]?.name,year:data.publish_date?.match(/\d{4}/)?.[0],edition:data.edition,series:data.series?.[0]}
-      const found=Object.entries(values).filter(([,v])=>typeof v==='string' && v.trim())
-      lookupStatus.textContent='Open Library · '+found.map(([k,v])=>`${k}: ${v}`).join(' / ')
-      applyLookup.hidden=!found.some(([k])=>!form.elements[k].value.trim())
-      applyLookup.onclick=()=>{
-        if(!current())return
-        for(const [name,value] of found)if(!form.elements[name].value.trim())form.elements[name].value=value
-        form.elements.source.value='Open Library · '+key
-        const target = editingRequest
-        if (target && titleInput.value.trim()) {
-          queueDraft()
-          if (!editingRequest) reviewItem(target)
-        } else {
-          proposed=null;proposal.hidden=true;cancelLookup()
-          lookupStatus.textContent='Filled empty fields only. Check against your copy.'
-          document.querySelector('#details').open=true
-        }
+      if(!data?.title || !ids.some(id=>isbnKey(id)===isbnKey(raw)))problem='Open Library does not have this ISBN. Type the title to add the book.'
+      else {
+        const values={title:data.title,credit:data.authors?.map(a=>a.name).filter(Boolean).join('; '),
+          publisher:data.publishers?.[0]?.name,year:data.publish_date?.match(/\d{4}/)?.[0],edition:data.edition,series:data.series?.[0]}
+        for(const [name,value] of Object.entries(values))
+          if(typeof value==='string' && value.trim() && !item.draft[name]?.trim())item.draft[name]=value.trim()
+        item.draft.source='Open Library · '+key
+        saveQueue();renderPile()
       }
-    }catch(error){if(current())lookupStatus.textContent=`${error.message}. Draft kept. Enter details by hand.`}
-    finally{if(token===lookupVersion)updateIsbnStatus()}
+    }catch{problem='Open Library did not answer. Look it up again, or type the title.'}
+    if (!current()) return
+    lookingUp = null
+    if (!problem) { reviewItem(request); return }
+    editQueueItem(request)
+    lookupStatus.textContent = problem
   }
+  lookupButton.onclick = () => { const request = keepDraft(); if (request) findBook(request) }
+  document.getElementById('finding-stop').onclick = () => { const request = lookingUp; cancelLookup(); editQueueItem(request) }
   confirmButton.onclick = () => beginSave(proposed?.choice || 'new-work')
   deferButton.onclick = () => { if (proposed) deferQueueItem(proposed.draft.request) }
   editButton.onclick = editDraft
+  discardButton.onclick = () => { if (proposed) removeDraft(proposed.draft.request) }
   resolution.onchange = () => {
     if (!proposed || pending) return
     copyTarget.value = ''
@@ -3684,7 +3759,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     const item = queue.find(entry => entry.request === pending.request)
     if (item) { item.status = 'queued'; item.payload = null; saveQueue() }
     pending = null; setFormDisabled(false); savePending(); abandonArmed = false; abandonButton.textContent = 'Abandon local request'
-    proposed = null; proposal.hidden = true; recoveryWarning.hidden = true
+    closeProposal(); recoveryWarning.hidden = true
     reconcileButton.hidden = true; abandonButton.hidden = true
     renderPile(); titleInput.focus()
   }
@@ -3699,7 +3774,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     }
     if (changed) {
       saveQueue(); renderPile()
-      if (proposed && !pending) { proposed = null; proposal.hidden = true }
+      if (proposed && !pending) { closeProposal() }
     }
   }
   reuseSeries.onclick = () => {
@@ -3795,7 +3870,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
       const matches = suggestMatches(proposed.draft, rows)
       if (!pending && JSON.stringify(matches) !== JSON.stringify(proposed.matches)) {
         reviewItem(proposed.draft.request)
-        saveStatus.textContent = 'Register changed. Check the matches again.'
+        saveStatus.textContent = 'Your library changed. Check this again.'
       } else drawProposal(proposed)
     }
     if (typeof window.renderLivingLibrary === 'function') window.renderLivingLibrary()
@@ -3923,7 +3998,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
           if (err || !('ok' in message)) markUncertain(pending.request, new Error(String(err || 'Missing poke receipt')))
           else {
             pending.status = 'awaiting-receipt'; savePending()
-            saveStatus.textContent = 'Poke accepted; waiting for the register receipt…'
+            saveStatus.textContent = ''
             if (json?.register) drawRegister(json)
           }
         }
@@ -4717,7 +4792,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
       }
       try{storePile(next)}catch(e){status.textContent=e.message;return}
       if(editingRequest)resetForm()
-      proposed=null;proposal.hidden=true;dialog.close()
+      closeProposal();dialog.close()
       pileStatus.textContent=`Updated ${selected.length} fields · review before saving`
     }
   }
@@ -5253,6 +5328,8 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
   }
   byId('accession-close').addEventListener('click', closeAccession)
   ui.drawer.addEventListener('close', () => {
+    // A book on the card is already kept. Add always reopens ready to scan.
+    if (!pending && !ui.drawer.open) { cancelLookup(); added = null; closeProposal() }
     if(document.querySelector('dialog[open]'))return
     if(detailCopy)ui.detailBack.focus({preventScroll:true})
     else if(!document.activeElement || document.activeElement===document.body)byId('accession-open').focus({preventScroll:true})
@@ -5783,7 +5860,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     const list = byId('shelf-picker-list')
     list.replaceChildren()
     const shelves = ownerShelves()
-    if (!shelves.length) list.append(node('p', 'empty-copy', 'No shelves yet. Compose a new one with this selection.'))
+    if (!shelves.length) list.append(node('p', 'empty-copy', 'You have no shelves yet. Start one with this book.'))
     for (const shelf of shelves) {
       const button = node('button', '', `${shelf.title} · ${shelf.selections.length} ${shelf.selections.length === 1 ? 'selection' : 'selections'}`)
       button.type = 'button'
@@ -5798,7 +5875,7 @@ rxm53w0cfMcX5fNm/McR6BJ+76fBdxjx77r+E8DRb/7Oj/8PgLvf8a+BiT8H3k4LF2zxw/97YPGud/qG
     if (!chosen) return
     const choice = choiceFromRow(chosen)
     shelfPendingSelection = selectionFromChoice(choice)
-    byId('shelf-picker-context').textContent = `${choice.title} · choose a shelf, or compose a new one`
+    byId('shelf-picker-context').textContent = choice.title
     drawShelfPickerList()
     showDialog(shelfPicker)
   }
@@ -6716,18 +6793,43 @@ SOFTWARE.
     byId('reconnect').hidden = !['offline','error'].includes(state)
     if (redraw) render()
   }
-  window.libirlAfterAccession = copy => {
-    if (queue.length || !ui.drawer.open) { if (ui.drawer.open && !phoneLayout.matches) byId('title').focus(); return }
-    if (view !== libraryView) setView(libraryView)
+  window.libirlAfterAccession = (copy, book) => {
     if (copy != null) {
+      if (view !== libraryView) setView(libraryView)
       selectedCopy = key(copy)
       if (!visibleCopies(groupCopies()).some(c => key(c.copyId) === selectedCopy)) {
         query = genreFilter = seriesFilter = locationFilter = ''
         ui.search.value = ui.series.value = ui.location.value = ''
       }
+      closeDetail(false); render()
     }
-    closeDetail(false); closeAccession(); render()
-    setTimeout(() => focusSelected(), 0)
+    if (!ui.drawer.open) return
+    if (!book) { closeAccession(); setTimeout(() => focusSelected(), 0); return }
+    const waiting = queue.filter(item => !item.deferred).length
+    byId('added-title').textContent = book.title
+    byId('added-credit').textContent = book.credit || ''
+    const saved = addedCopy()
+    byId('added-jacket').replaceChildren(...(saved ? [makeJacket(saved, (document.documentElement.dataset.cover||'type') !== 'print')] : []))
+    byId('added-next').textContent = waiting ? `Next book · ${waiting} waiting` : phoneLayout.matches ? 'Scan next book' : 'Add another book'
+    ui.drawer.scrollTop = 0
+    byId('added-next').focus({preventScroll:true})
+  }
+  const addedCopy = () => added && groupCopies().find(copy => key(copy.copyId) === key(added.copy))
+  byId('added-next').onclick = () => {
+    const more = queue.some(item => !item.deferred)
+    added = null; resetForm()
+    if (more) reviewNext()
+    else if (phoneLayout.matches) byId('scan-camera').click()
+    else byId('title').focus()
+  }
+  byId('added-shelf').onclick = () => {
+    const copy = addedCopy()
+    if (copy) openShelfPicker(copy, copy.rows.find(row => row.title === added.title) || copy.rows[0])
+  }
+  byId('added-open').onclick = () => {
+    const copy = addedCopy()
+    closeAccession()
+    if (copy) openCopy(key(copy.copyId))
   }
   restoreShelfPending()
   setView(view)

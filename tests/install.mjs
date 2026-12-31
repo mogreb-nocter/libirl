@@ -10,7 +10,7 @@ const agent=desk('app/libirl.hoon').toString()
 // Serve only what the agent serves. Like the agent, every other address gets the page.
 const files={
   '/apps/libirl/manifest.json':['app/libirl/manifest.json','application/json'],
-  '/apps/libirl/isle-of-babel.webp':['app/libirl/isle-of-babel.webp','image/webp'],
+  '/apps/libirl/icon.webp':['app/libirl/icon.webp','image/webp'],
 }
 const refused=[]
 const server=createServer((req,res)=>{

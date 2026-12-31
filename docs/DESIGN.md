@@ -114,7 +114,30 @@ The current interface uses quiet, transparent controls rather than boxed dashboa
 - Catalogue column behavior and the absence of a default Filters control.
 - Private picks not leaking between share-list choices in the fixture.
 
-These are useful regression checks, not a complete accessibility audit. Contrast, keyboard behavior, screen readers, camera/share sheets, and physical touch still need owner testing.
+These are useful regression checks, not a complete accessibility audit. Keyboard behavior, screen readers, camera/share sheets, and physical touch still need owner testing.
+
+### Adding a book: one step at a time
+
+The first version put every control on one page: scan, look up, fill empty fields, add to pile, review, save. Each worked, and the owner still could not tell which came next. The flow is now:
+
+```text
+Scan -> book card -> Add to library -> scan the next one, or choose a shelf
+```
+
+- **One step on screen.** `showStep()` derives the step from what is happening: `start`, `find`, `edit`, `book` or `done`. Nothing else shows or hides a step.
+- **One leading action per step,** in the accent colour. On a phone it stays at the bottom, in the same place for Add and for Next.
+- **The app does what it can work out.** A scanned ISBN is looked up at once, a book already in the library is recognized, and the button says what it will do: *Add to library*, *Add another copy*, *Add this edition*.
+- **Ask only when the answer matters.** A matching title with a different ISBN needs a choice. Missing details do not.
+- **Show what is known.** The card leaves out empty fields rather than listing them as unknown.
+- **Nothing is lost.** Closing partway keeps the book under *Waiting to be added*, and a dropped connection never sends it twice.
+
+### Text never disappears into its own box
+
+Buttons used to turn solid pale when pressed. A phone keeps the hover style after a tap, so a later colour rule could leave pale text on a pale block. Controls now change colour or gain a rule, and never become a filled block. `tests/desk.mjs` refuses a stylesheet that pairs an ink or accent fill with paper-coloured text.
+
+### Two pictures, two jobs
+
+The Isle of Babel is the Landscape tile. A home screen draws icons at about 48 pixels, sometimes in one colour, where the painting becomes a blur. The phone uses the launcher hexagon instead.
 
 ## 6. What is vision rather than current fact
 

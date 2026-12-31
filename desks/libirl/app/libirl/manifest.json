@@ -8,7 +8,7 @@
   "background_color": "#12121c",
   "theme_color": "#12121c",
   "icons": [
-    {"src": "/apps/libirl/isle-of-babel.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any"},
-    {"src": "/apps/libirl/isle-of-babel.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable"}
+    {"src": "/apps/libirl/icon.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any"},
+    {"src": "/apps/libirl/icon.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable"}
   ]
 }

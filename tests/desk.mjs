@@ -109,7 +109,7 @@ function exercise(){
     check(document.querySelector('.jacket-art img.engraving'),'palette changed art')
     click('theme-open');click('cover-type');click('theme-cancel')
     check(!document.querySelector('.jacket-art img'),'type only')
-    click('accession-open')
+    click('accession-open');$('more-ways').open=true
     if(innerWidth<=720){
       check(document.activeElement!==$('title'),'opening scanner summoned keyboard')
       for(const id of ['title','review','scan-camera','accession-close','scan-photos']){
@@ -133,14 +133,52 @@ function exercise(){
     for(let i=0;i<100&&!$('scan-video').srcObject;i++)await new Promise(done=>setTimeout(done,20))
     const track=$('scan-video').srcObject?.getVideoTracks()[0];check(track,'camera stream')
     click('scan-camera');check(track.readyState==='ended','camera still running')
+    // Scan, add, next: two taps for a book Open Library knows. No ship write before the second.
+    const step=()=>$('accession-drawer').dataset.step, settle=async want=>{for(let i=0;i<150&&step()!==want;i++)await new Promise(r=>setTimeout(r,20));check(step()===want,`expected ${want}, on ${step()}`)}
+    const enter=text=>{$('title').value=text;click('review')}
+    const saves=()=>sent.filter(x=>x.action==='poke')
+    window.books={'ISBN:9780140449334':{title:'Meditations',authors:[{name:'Marcus Aurelius'}],publishers:[{name:'Penguin Books'}],publish_date:'2006',identifiers:{isbn_13:['9780140449334']}}}
+    enter('9780140449334');await settle('book')
+    check($('proposal').innerText.includes('Meditations')&&$('proposal').innerText.includes('Marcus Aurelius'),'scan did not show the book')
+    check(!$('proposal').innerText.includes('unknown'),'card lists what it does not know')
+    check(document.activeElement===$('confirm')&&$('confirm').textContent==='Add to library','add is not the next step')
+    check(!$('scan-camera').checkVisibility()&&!$('pile-section').checkVisibility()&&!$('title').checkVisibility(),'other steps compete with the book')
+    check($('confirm').getBoundingClientRect().bottom<=innerHeight,'add button below the fold')
+    check(saves().length===0,'saved without asking')
+    click('confirm');check(saves().length===1&&$('confirm').disabled,'one save')
+    const saved=saves()[0].json, request=JSON.stringify(saved).match(/req-[\w-]+/)[0]
+    const meditations={...row,'copy-id':9,'edition-id':9,'work-id':9,title:'Meditations','isbn-raw':'9780140449334'}
+    emit('/register',{register:[row,meditations],commonplace:[note],receipts:[{request,copy:9}],legacy:[],trash:[],filing:0})
+    await settle('done')
+    check($('accession-drawer').open&&$('added').innerText.includes('Meditations')&&pile().length===0,'no confirmation')
+    click('added-shelf');check($('shelf-picker').open&&$('shelf-picker-context').textContent.includes('Meditations'),'no way to a shelf')
+    click('shelf-picker-close')
+    // A book already here says so, and does not ask Open Library again.
+    click('added-next');if(innerWidth<=720)click('scan-camera')
+    const asked=looked.length;enter('9780140449334');await settle('book')
+    check(looked.length===asked&&$('confirm').textContent==='Add another copy'&&$('proposal-context').textContent.includes('Already'),'duplicate not explained')
+    click('defer');await settle('start');check($('pile-section').checkVisibility()&&pile().length===1,'saved for later is lost')
+    localStorage.setItem('libirl-accession-queue-v2','[]');queue.length=0;renderPile()
+    // An unknown ISBN asks for the title and keeps the number.
+    enter('9781861972712');await settle('edit')
+    check($('lookup-status').textContent.includes('Open Library')&&pile()[0].draft.isbn==='9781861972712','unknown ISBN')
+    enter('Typed title');await settle('book');check($('confirm').textContent==='Add to library','typed title')
+    localStorage.setItem('libirl-accession-queue-v2','[]');queue.length=0;closeProposal();renderPile()
+    reg([row],[note])
+    enter('9780306406158');check(step()==='start'&&$('form-error').textContent&&!pile().length,'wrong check digit accepted')
+    // A tap leaves :hover behind on a phone. No control may turn into a solid block.
+    const css=[...document.querySelectorAll('style')].map(el=>el.textContent).join('\n')
+    const solid=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([,,rule])=>/background(?:-color)?\s*:\s*var\(--(?:ink|accent)\)/.test(rule)&&/(?:^|[;\s])color\s*:\s*var\(--paper\)/.test(rule))
+    check(!solid.length,'solid fill: '+solid.map(m=>m[1].trim()).join(' / '))
     const genre=$('accession-form').elements.genre
     check(genre,'genre missing from accession')
-    genre.value=' Philosophy '
-    $('title').value=row['isbn-raw'];click('review');click('next-draft')
+    enter(row['isbn-raw']);await settle('book');click('edit');await settle('edit')
+    genre.value=' Philosophy ';click('review');await settle('book');click('defer')
     check(pile()[0].draft.genre==='Philosophy','genre dropped from pile')
     const intake=makeAction(makePayload({...pile()[0].draft,title:'Republic'}))
     check(intake.catalogue?.[1]==='Philosophy'&&!('genre' in intake.catalogue[0][1]),'genre wire format')
     check(pile().length===1,'fixture intake')
+    sent.splice(0,sent.length,...sent.filter(x=>x.action!=='poke'))
     check($('assist-open'),'missing pile assistant');click('assist-open')
     check($('assist-results').innerText.includes('Writer')&&!pile()[0].draft.credit,'suggest without changing draft')
     click('assist-brief');const task=JSON.parse(await file.text())
@@ -275,7 +313,7 @@ function exercise(){
 const dir=mkdtempSync(join(tmpdir(),'libirl-'))
 try{
   const source=readFileSync(new URL('../desks/libirl/app/libirl/index.html',import.meta.url),'utf8')
-  const head=`<head><script>localStorage.clear();window.errors=[];window.onerror=m=>errors.push(m);window.sent=[];window.fetch=async(url,o={})=>{if(o.body)sent.push(...JSON.parse(o.body));return new Response('~nec')};window.EventSource=class{constructor(){window.stream=this}close(){}}</script>`
+  const head=`<head><script>localStorage.clear();window.errors=[];window.onerror=m=>errors.push(m);window.sent=[];window.looked=[];window.books={};window.fetch=async(url,o={})=>{if(String(url).includes('openlibrary.org')){looked.push(url);const key=new URL(url).searchParams.get('bibkeys');return new Response(JSON.stringify(books[key]?{[key]:books[key]}:{}))}if(o.body)sent.push(...JSON.parse(o.body));return new Response('~nec')};window.EventSource=class{constructor(){window.stream=this}close(){}}</script>`
   const page=join(dir,'test.html')
   writeFileSync(page,source.replace('<head>',head))
   const browser=spawn('chromium',['--headless','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--disable-background-networking','--disable-gpu','--remote-debugging-pipe','--user-data-dir='+dir,'about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']})
