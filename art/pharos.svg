@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Pharos — a letter sails from an open book</title>
+  <path fill="#152439" d="M0 0H512V512H0Z"/>
+  <circle cx="256" cy="207" r="132" fill="#f07550"/>
+  <path fill="#ffaf6e" d="M125 193H387Q389 206 387 219H125Q123 206 125 193Z"/>
+  <path fill="#152439" d="M106 199H409V345H106Z"/>
+  <path fill="#ffe6b2" d="M159 66l5 17 16 5-16 5-5 16-5-16-16-5 16-5zM368 52l3 11 11 3-11 3-3 11-3-11-11-3 11-3zM435 155l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+  <path fill="#f7e9c8" transform="translate(-4 0)" d="M76 214l54-34 54 34zM84 218h92v9H84zM91 232h12v36H91zM113 232h12v36h-12zM135 232h12v36h-12zM157 232h12v36h-12zM80 268h101v9H80z"/>
+  <path fill="#152439" d="M116 205l10-7 10 7z"/>
+  <path fill="#f7e9c8" d="M350 160l25-25 25 25zM355 166h40v10h-40zM358 174h10v22h-10zM382 174h10v22h-10zM348 194h54v9h-54zM355 206h40l8 48h-56zM338 251h74v16h-74z"/>
+  <path fill="#152439" d="M368 251v-18a7 7 0 0 1 14 0v18z"/>
+  <path fill="#ffcf85" d="M375 94l5 16 15 4-15 5-5 16-5-16-15-5 15-4z"/>
+  <path fill="#152439" d="M251 98l45 8-38 10v87h-7z"/>
+  <path fill="#f7e9c8" stroke="#152439" stroke-linejoin="round" stroke-width="7" d="M200 125h113q-13 29 1 66H190q18-35 10-66z"/>
+  <path stroke="#152439" fill="none" stroke-linejoin="round" stroke-width="7" d="M199 126l55 39 59-39M190 191l42-40m48-2 34 42"/>
+  <path fill="#f7e9c8" d="M180 202q69 19 151-4l-19 27q-10 12-26 12h-67q-11 0-18-9z"/>
+  <path stroke="#ee9d6c" stroke-width="6" fill="none" d="M196 250h121m-96 15h71m-53 15h34"/>
+  <path fill="#f9e8c8" d="M64 266q107-11 188 46v64Q167 324 64 330zM448 266q-107-11-188 46v64q85-52 188-46z"/>
+  <path stroke="#192c41" stroke-width="5" fill="none" d="M82 285q84-3 152 36M82 303q84-3 152 36m196-54q-84-3-152 36m152-18q-84-3-152 36"/>
+  <path stroke="#f07550" stroke-width="9" d="M48 291v55q118-6 208 48 90-54 208-48v-55" fill="none"/>
+  <path fill="#f07550" d="M351 339l32-6v57l-16-10-16 18z"/>
+</svg>

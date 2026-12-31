@@ -309,6 +309,17 @@ try{
     }
     const result=await call('Runtime.evaluate',{expression:`(${exercise})()`,awaitPromise:true})
     if(result.result.value!=='PASS')throw Error(result.exceptionDetails?.exception?.description||'test did not finish')
+    // Landscape consumes the ship's Docket image, not the desktop launcher's bitmap.
+    const docket=readFileSync(new URL('../desks/libirl/desk.docket-0',import.meta.url),'utf8')
+    const image=docket.match(/^[ \t]*image\+'(data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+)'$/m)?.[1]
+    if(!image || !docket.includes('site+/apps/libirl'))throw Error('Missing Landscape art or app route')
+    const svg=readFileSync(new URL('../art/pharos.svg',import.meta.url))
+    if(image.split(',')[1]!==svg.toString('base64'))throw Error('Docket image differs from art/pharos.svg')
+    const tile=await call('Runtime.evaluate',{awaitPromise:true,expression:`(async()=>{
+      const icon=new Image();icon.src=${JSON.stringify(image)};await icon.decode()
+      return icon.naturalWidth>0 && icon.naturalWidth===icon.naturalHeight
+    })()`})
+    if(tile.result.value!==true)throw Error('Landscape image must decode as a square')
     console.log('PASS · libirl desk')
   }finally{
     clearTimeout(timeout)
