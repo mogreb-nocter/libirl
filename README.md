@@ -8,7 +8,9 @@ Libirl is a Gall desk and a self-contained ship-served frontend for cataloguing 
 
 ## Install
 
-You need an Urbit ship on the current system version (`zuse` 408). In the Dojo, run:
+You need an Urbit ship on the current system version (`zuse` 408). In Landscape, click **Get Urbit Apps** and search for `~ripdev-labpyl/libirl`.
+
+Or, in the Dojo, run:
 
 ```text
 |install ~ripdev-labpyl %libirl
