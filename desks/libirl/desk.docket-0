@@ -1,0 +1,9 @@
+:~  title+'libirl'
+    info+'A personal library, private notes and shelves shared between ships.'
+    color+0xe5.5532
+    base+'libirl'
+    site+/apps/libirl
+    version+[0 0 1]
+    website+'https://urbit.org'
+    license+'MIT'
+==
