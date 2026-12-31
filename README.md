@@ -6,7 +6,15 @@
 
 Libirl is a Gall desk and a self-contained ship-served frontend for cataloguing books, keeping private reading notes, curating shelves, and sharing selected material with other ships. It is designed to be useful as a quiet, single-user library first—and to make personal distributed computing useful second.
 
-This repository is private during initial review. Making it public is a separate owner decision.
+## Install
+
+You need an Urbit ship on the current system version (`zuse` 408). In the Dojo, run:
+
+```text
+|install ~ripdev-labpyl %libirl
+```
+
+When the **libirl** tile appears in Landscape, open it. This is version 0.1.0 and it is early, so keep your originals. Updates arrive from `~ripdev-labpyl` automatically.
 
 ## For readers who just want a library
 
@@ -127,23 +135,24 @@ Read the full [design and architecture guide](docs/DESIGN.md) for the palette, r
 
 ## Verification and limits
 
-At the code revision `753d24abf2a4e249fccf06c7f97a7aa5515b3315`:
+For version 0.1.0:
 
-- The ten-width Chromium matrix passed.
-- `./lab check` compiled 37 files.
-- `./lab push` updated and verified the disposable `~zod` and `~nec` pair at revision 34; both reported an app page.
+- The browser tests passed at 320, 390, 720 and 1180 pixels wide, and the phone install test passed in Chromium. They use a stand-in ship and made-up data.
+- A contrast check passed for every theme, light and dark, in rest, hover, focus and tap states.
+- The app runs on its publishing ship and on one subscribing ship, which has taken its updates automatically.
 
-Still requiring owner verification before a real-planet release:
+Not yet verified:
 
-- Physical-phone rendering and touch behavior.
-- Authenticated use on the target ship.
-- Saved books, notes, shelves, letters, and migration behavior through the exact update.
-- Two-ship permission, revocation, reconnect, and delivery behavior on the target network.
-- A successful source comparison on the target; any failed read must be resolved before release.
+- Barcode scanning with a physical phone camera on this version. The decoder has been tested with video.
+- Installation by people outside the project.
+- Large libraries over months of use, and every permission, revocation and reconnect case between ships on the live network.
 
 ## License and artwork
 
-The repository includes `URBIT-LICENSE.txt`. The optional Dürer engraving is **Albrecht Dürer, _The Four Horsemen_**, The Met, object `19.73.209` / `DP816773`, public domain: <https://www.metmuseum.org/art/collection/search/336215>. Review all third-party material before making the repository public.
+Libirl is released under the [MIT License](LICENSE). It includes library files from Urbit, also MIT ([URBIT-LICENSE.txt](URBIT-LICENSE.txt)), and a test harness by nisfeb, whose MIT notice is kept in `desks/libirl/lib/test.hoon` and `test-agent.hoon`.
+
+- The Landscape tile, *The Isle of Babel*, adapts a public-domain painting by Arnold Böcklin. See [art/README.md](art/README.md).
+- The optional Dürer cover is **Albrecht Dürer, _The Four Horsemen_**, The Met, object `19.73.209` / `DP816773`, public domain: <https://www.metmuseum.org/art/collection/search/336215>.
 
 ## Documentation
 
