@@ -1,0 +1,14 @@
+{
+  "id": "/apps/libirl",
+  "name": "Libirl",
+  "short_name": "Libirl",
+  "start_url": "/apps/libirl",
+  "scope": "/apps/libirl",
+  "display": "standalone",
+  "background_color": "#12121c",
+  "theme_color": "#12121c",
+  "icons": [
+    {"src": "/apps/libirl/isle-of-babel.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any"},
+    {"src": "/apps/libirl/isle-of-babel.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable"}
+  ]
+}
